@@ -1,0 +1,1619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rishta Royalty</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&family=Caveat:wght@400;600&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{--gold:#C9A84C;--gold-light:#F0D080;--dg:#1B3A2D;--sage:#4A7C5F;--warm:#FDF8F0;--wp:#25D366;--wpd:#075E54;}
+body{font-family:'Inter',sans-serif;background:var(--warm);color:#2C1810;overflow-x:hidden;}
+.screen{display:none;min-height:100vh;width:100%;flex-direction:column;}
+.screen.active{display:flex;}
+/* TITLE */
+#titleScreen{background:linear-gradient(160deg,#0D1F16 0%,#1B3A2D 45%,#2D5A3F 75%,#7A5A0A 100%);align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden;}
+.star{position:absolute;width:2px;height:2px;background:#F0D080;border-radius:50%;animation:tw 3s infinite;}
+@keyframes tw{0%,100%{opacity:.2}50%{opacity:1}}
+.gtitle{font-family:'Playfair Display',serif;font-size:clamp(2rem,8vw,3.2rem);color:#F0D080;letter-spacing:2px;text-shadow:0 0 40px rgba(201,168,76,.5);margin-bottom:.4rem;}
+.gsub{font-family:'Caveat',cursive;font-size:1.3rem;color:#9ED4B4;margin-bottom:.3rem;}
+.gtag{font-size:.85rem;color:#7BAF94;margin-bottom:1.8rem;font-style:italic;}
+.pbtn{background:var(--gold);color:#1B3A2D;border:none;padding:.85rem 2.2rem;font-family:'Inter',sans-serif;font-size:.95rem;font-weight:700;border-radius:50px;cursor:pointer;transition:all .25s;letter-spacing:.5px;}
+.pbtn:hover{background:#F0D080;transform:translateY(-2px);box-shadow:0 8px 25px rgba(201,168,76,.4);}
+.sbtn{background:transparent;color:#9ED4B4;border:1px solid #4A7C5F;padding:.65rem 1.6rem;font-size:.85rem;font-family:'Inter',sans-serif;border-radius:50px;cursor:pointer;transition:all .25s;margin-top:.7rem;display:inline-block;}
+.sbtn:hover{border-color:#9ED4B4;color:#C9EDD5;}
+/* HUD */
+#hud{background:linear-gradient(90deg,#0D1F16,#1B3A2D);padding:.5rem 1rem;display:flex;gap:.7rem;align-items:center;flex-wrap:wrap;border-bottom:1px solid rgba(201,168,76,.25);flex-shrink:0;}
+.hs{display:flex;flex-direction:column;align-items:center;min-width:58px;}
+.hl{font-size:.58rem;color:#7BAF94;text-transform:uppercase;letter-spacing:.4px;margin-bottom:2px;}
+.hb{width:52px;height:5px;background:rgba(255,255,255,.15);border-radius:3px;overflow:hidden;}
+.hf{height:100%;border-radius:3px;transition:width .5s;}
+.hv{font-size:.68rem;color:#C9A84C;margin-top:2px;font-weight:600;}
+.hwk{margin-left:auto;font-family:'Playfair Display',serif;color:#F0D080;font-size:.85rem;}
+.wabtn{background:rgba(37,211,102,.18);border:1px solid #25D366;color:#25D366;padding:.28rem .6rem;border-radius:20px;cursor:pointer;font-size:.72rem;font-weight:600;display:flex;align-items:center;gap:4px;}
+.ndot{width:7px;height:7px;background:#25D366;border-radius:50%;animation:pulse 1.5s infinite;}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.4)}}
+/* WEEK MAP */
+#weekMap{background:linear-gradient(160deg,#0D1F16,#1B3A2D);align-items:center;justify-content:center;padding:2rem 1rem;}
+.wktitle{font-family:'Playfair Display',serif;color:var(--gold);font-size:1.6rem;text-align:center;margin-bottom:.3rem;}
+.wksub{color:#9ED4B4;text-align:center;margin-bottom:1.6rem;font-size:.86rem;}
+.wkgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.85rem;max-width:920px;width:100%;}
+.wkopt{background:rgba(74,124,95,.14);border:1px solid rgba(74,124,95,.38);border-radius:12px;padding:.9rem .75rem;cursor:pointer;transition:all .25s;text-align:center;min-height:112px;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.wkopt:hover{background:rgba(74,124,95,.3);border-color:var(--sage);transform:translateY(-2px);}
+.wkicon{font-size:1.7rem;margin-bottom:.35rem;}
+.wkname{color:#C9EDD5;font-weight:600;font-size:.9rem;}
+.wkdesc{color:#7BAF94;font-size:.74rem;margin-top:.2rem;}
+/* VN */
+#vnScreen{flex-direction:column;background:rgba(10,26,18,.94);min-height:calc(100vh - 54px);}
+.vnscene{flex:1;position:relative;overflow:hidden;min-height:280px;}
+.vnbg{position:absolute;inset:0;transition:opacity .7s;}
+.vnchars{position:absolute;bottom:0;left:0;right:0;display:flex;justify-content:center;align-items:flex-end;gap:1rem;padding:0 1rem;}
+.vntb{background:rgba(10,26,18,.94);border-top:2px solid var(--gold);padding:1rem 1.3rem;flex-shrink:0;}
+.vnspk{font-family:'Playfair Display',serif;color:#F0D080;font-size:.95rem;font-weight:700;margin-bottom:.3rem;min-height:1.2rem;}
+.vntxt{color:#EDE8DF;font-size:.9rem;line-height:1.68;min-height:54px;}
+.vncont{background:transparent;border:none;color:var(--gold);font-size:1.4rem;cursor:pointer;float:right;animation:blink 1.1s infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+.vnchoices{display:flex;flex-direction:column;gap:.5rem;padding:.85rem 1.3rem;background:rgba(10,26,18,.97);border-top:1px solid rgba(201,168,76,.18);flex-shrink:0;}
+.cbtn{background:rgba(74,124,95,.14);border:1px solid rgba(74,124,95,.38);color:#C9EDD5;padding:.72rem 1rem;border-radius:8px;cursor:pointer;text-align:left;font-size:.87rem;font-family:'Inter',sans-serif;transition:all .25s;}
+.cbtn:hover{background:rgba(74,124,95,.32);border-color:var(--sage);color:#fff;}
+/* WHATSAPP */
+#wpScreen{flex-direction:column;background:#E5DDD5;}
+.wphead{background:var(--wpd);padding:.7rem .9rem;display:flex;align-items:center;gap:.7rem;color:#fff;flex-shrink:0;}
+.wpavs{width:34px;height:34px;border-radius:50%;overflow:hidden;flex-shrink:0;}
+.wpnm{font-weight:600;font-size:.9rem;}
+.wpst{font-size:.68rem;color:#9DE0C9;}
+.wpbk{background:none;border:none;color:#fff;font-size:1.3rem;cursor:pointer;margin-right:.2rem;}
+.wpmsgs{flex:1;overflow-y:auto;padding:.85rem;display:flex;flex-direction:column;gap:.42rem;}
+.wpm{max-width:80%;padding:.52rem .82rem;border-radius:8px;font-size:.87rem;line-height:1.5;}
+.wpm.out{background:#DCF8C6;align-self:flex-end;border-radius:8px 8px 2px 8px;}
+.wpm.in{background:#fff;align-self:flex-start;border-radius:8px 8px 8px 2px;box-shadow:0 1px 2px rgba(0,0,0,.1);}
+.wpm .wpt{font-size:.65rem;color:#999;text-align:right;margin-top:2px;}
+.wpm.in .wps{font-size:.7rem;font-weight:600;color:var(--wpd);margin-bottom:2px;}
+.wpinr{background:#F0F0F0;padding:.52rem .85rem;display:flex;gap:.5rem;align-items:center;flex-shrink:0;}
+.wpinp{flex:1;background:#fff;border:none;border-radius:20px;padding:.48rem .85rem;font-size:.87rem;font-family:'Inter',sans-serif;outline:none;}
+.wpsend{background:var(--wp);border:none;width:34px;height:34px;border-radius:50%;cursor:pointer;color:#fff;font-size:.95rem;display:flex;align-items:center;justify-content:center;}
+.chatlist{background:#fff;}
+.chatitem{display:flex;align-items:center;gap:.75rem;padding:.72rem .9rem;border-bottom:1px solid #f0f0f0;cursor:pointer;transition:background .18s;}
+.chatitem:hover{background:#f9f9f9;}
+.chav{width:42px;height:42px;border-radius:50%;overflow:hidden;flex-shrink:0;}
+.chinfo{flex:1;min-width:0;}
+.chnm{font-weight:600;font-size:.87rem;margin-bottom:2px;}
+.chpv{font-size:.77rem;color:#666;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.chmt{text-align:right;flex-shrink:0;}
+.chtm{font-size:.68rem;color:#999;}
+.chbg{background:#25D366;color:#fff;border-radius:50%;width:18px;height:18px;font-size:.66rem;display:flex;align-items:center;justify-content:center;margin-left:auto;margin-top:3px;}
+/* REP */
+#repScreen{background:linear-gradient(160deg,#140808,#2D1B1B);align-items:center;padding:1.3rem 1rem;overflow-y:auto;}
+.repcard{background:rgba(255,255,255,.06);border:1px solid rgba(255,200,100,.18);border-radius:14px;padding:1.1rem;width:100%;max-width:390px;margin:0 auto;}
+.rst{margin-bottom:.85rem;}
+.rsh{display:flex;justify-content:space-between;margin-bottom:.26rem;}
+.rsl{color:#C9EDD5;font-size:.82rem;}
+.rsv{color:#F0D080;font-size:.82rem;font-weight:600;}
+.rsb{height:8px;background:rgba(255,255,255,.1);border-radius:4px;overflow:hidden;}
+.rsf{height:100%;border-radius:4px;transition:width .8s;}
+.gi{background:rgba(255,255,255,.04);border-left:3px solid #C9A84C;padding:.52rem .72rem;border-radius:0 8px 8px 0;margin-bottom:.42rem;font-size:.79rem;color:#C9EDD5;font-style:italic;}
+.crow{display:flex;align-items:center;gap:.65rem;margin-bottom:.48rem;}
+.clabel{font-size:.77rem;color:#C9EDD5;width:86px;flex-shrink:0;}
+.cbb{flex:1;height:7px;background:rgba(255,255,255,.1);border-radius:3px;overflow:hidden;}
+.cbf{height:100%;border-radius:3px;transition:width .8s;}
+/* PICK ENDING */
+#pickScreen{background:linear-gradient(160deg,#0D1F16,#1B3A2D);align-items:center;justify-content:flex-start;padding:2rem 1rem;overflow-y:auto;}
+.pgrid{display:flex;flex-direction:column;gap:.85rem;max-width:380px;width:100%;margin-top:1.3rem;}
+.pbtnend{background:rgba(74,124,95,.16);border:1px solid rgba(201,168,76,.35);border-radius:12px;padding:1rem 1.2rem;cursor:pointer;text-align:left;transition:all .25s;color:#C9EDD5;font-family:'Inter',sans-serif;width:100%;}
+.pbtnend:hover{background:rgba(74,124,95,.32);border-color:var(--gold);transform:translateX(4px);}
+.pendname{font-family:'Playfair Display',serif;color:#F0D080;font-size:.98rem;}
+.pendsub{font-size:.77rem;color:#7BAF94;margin-top:.2rem;}
+/* END */
+#endScreen{background:linear-gradient(160deg,#0D1F16,#1B3A2D);align-items:center;justify-content:center;text-align:center;padding:2rem;}
+.endicon{font-size:3.5rem;margin-bottom:.9rem;}
+.endtitle{font-family:'Playfair Display',serif;color:#F0D080;font-size:1.8rem;margin-bottom:.5rem;}
+.enddesc{color:#9ED4B4;font-size:.9rem;max-width:310px;line-height:1.75;margin:0 auto 1.5rem;}
+.endstats{background:rgba(255,255,255,.07);border:1px solid rgba(201,168,76,.25);border-radius:12px;padding:.9rem;max-width:300px;margin:0 auto 1.5rem;}
+/* MODAL */
+.movl{display:none;position:fixed;inset:0;background:rgba(0,0,0,.58);z-index:100;align-items:center;justify-content:center;padding:1rem;}
+.movl.open{display:flex;}
+.mbox{background:var(--warm);border-radius:16px;max-width:390px;width:100%;max-height:85vh;overflow-y:auto;border:2px solid var(--gold);}
+.mhd{background:linear-gradient(135deg,#1B3A2D,#2D5A3F);padding:1rem;border-radius:14px 14px 0 0;text-align:center;position:relative;}
+.mtitle{font-family:'Playfair Display',serif;color:#F0D080;font-size:1.1rem;}
+.mclose{position:absolute;right:.8rem;top:.8rem;background:none;border:none;font-size:1.3rem;cursor:pointer;color:#fff;}
+.mbody{padding:1.1rem;}
+/* TOAST */
+#toast{position:fixed;bottom:4.5rem;left:50%;transform:translateX(-50%);background:#1B3A2D;color:#C9EDD5;padding:.6rem 1.1rem;border-radius:20px;border:1px solid var(--gold);font-size:.8rem;z-index:200;opacity:0;transition:opacity .3s;pointer-events:none;max-width:290px;text-align:center;white-space:pre-line;}
+#toast.show{opacity:1;}
+@keyframes fi{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.fi{animation:fi .35s ease forwards;}
+</style>
+</head>
+<body>
+
+<!-- TITLE SCREEN -->
+<div id="titleScreen" class="screen active">
+  <div id="starField" style="position:absolute;inset:0;pointer-events:none;"></div>
+  <div style="position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;padding:2rem 1rem;gap:.1rem;">
+    <div style="font-size:2.2rem;margin-bottom:.6rem;">🩺☕</div>
+    <div class="gtitle">Rishta Royalty</div>
+    <div class="gsub">A Zara Ahmed Story</div>
+    <div class="gtag">"Beta, we are just looking." — which means: 47 aunties already have her biodata.</div>
+
+    <svg width="160" height="160" viewBox="0 0 160 160" style="margin:.8rem auto;">
+      <circle cx="80" cy="80" r="78" fill="#1B3A2D" stroke="#C9A84C" stroke-width="1.5"/>
+      <!-- body / dupatta -->
+      <ellipse cx="80" cy="148" rx="52" ry="38" fill="#3A7A55"/>
+      <path d="M38 122 Q22 110 26 92 Q46 107 60 118Z" fill="#C9A84C" opacity=".9"/>
+      <!-- neck -->
+      <ellipse cx="80" cy="108" rx="13" ry="15" fill="#D4956A"/>
+      <!-- head -->
+      <ellipse cx="80" cy="74" rx="30" ry="34" fill="#D4956A"/>
+      <!-- hair -->
+      <path d="M50 72 Q51 42 80 39 Q109 42 110 72 Q104 54 80 52 Q56 54 50 72Z" fill="#1A0A05"/>
+      <circle cx="80" cy="39" r="7" fill="#1A0A05"/>
+      <!-- bindi -->
+      <circle cx="80" cy="61" r="2.3" fill="#C9A84C"/>
+      <!-- glasses -->
+      <rect x="61" y="68" width="13" height="9" rx="3" fill="none" stroke="#C9A84C" stroke-width="1.4"/>
+      <rect x="78" y="68" width="13" height="9" rx="3" fill="none" stroke="#C9A84C" stroke-width="1.4"/>
+      <line x1="74" y1="72" x2="78" y2="72" stroke="#C9A84C" stroke-width="1.2"/>
+      <!-- eyes -->
+      <ellipse cx="67" cy="71" rx="5.5" ry="4" fill="#fff"/>
+      <ellipse cx="84" cy="71" rx="5.5" ry="4" fill="#fff"/>
+      <circle cx="68" cy="71.5" r="3" fill="#3D1C02"/>
+      <circle cx="85" cy="71.5" r="3" fill="#3D1C02"/>
+      <!-- brows -->
+      <path d="M62 65 Q67 63 72 65" stroke="#1A0A05" stroke-width="1.6" fill="none"/>
+      <path d="M79 65 Q84 63 89 65" stroke="#1A0A05" stroke-width="1.6" fill="none"/>
+      <!-- mouth smirk -->
+      <path d="M73 87 Q80 92 87 87" stroke="#A0503A" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+      <!-- earrings -->
+      <circle cx="50" cy="80" r="4" fill="#C9A84C"/>
+      <circle cx="110" cy="80" r="4" fill="#C9A84C"/>
+      <!-- stethoscope -->
+      <path d="M68 105 Q60 116 62 128 Q65 135 72 133" stroke="#C9A84C" stroke-width="2.2" fill="none"/>
+      <circle cx="72" cy="133" r="4.5" fill="#C9A84C"/>
+      <!-- nescafe cup -->
+      <rect x="94" y="112" width="18" height="20" rx="3" fill="#fff" stroke="#C9A84C" stroke-width="1.3"/>
+      <rect x="96" y="109" width="14" height="6" rx="2" fill="#3A2010"/>
+      <text x="97" y="125" font-size="7.5" fill="#3A2010" font-family="sans-serif" font-weight="bold">Nescafé</text>
+    </svg>
+
+    <p style="color:#9ED4B4;font-size:.82rem;margin-bottom:1.4rem;font-style:italic;max-width:270px;text-align:center;line-height:1.6;">
+      Med student. University topper. First clinical year.<br>Ammi has already forwarded her biodata to everyone.
+    </p>
+    <button class="pbtn" onclick="startGame()">Begin Your Rishta Journey</button>
+    <br>
+    <button class="sbtn" onclick="G.prevScreen='titleScreen';showScreen('repScreen');renderRepScreen();">📊 Reputation Tracker</button>
+    <p style="font-size:.72rem;color:#7BAF94;margin-top:1rem;font-style:italic;">⚠️ Side effects: intense relatability + existential crisis</p>
+  </div>
+</div>
+
+<!-- HUD -->
+<div id="hud" style="display:none;">
+  <div class="hs"><div class="hl">Family</div><div class="hb"><div class="hf" id="bFamily" style="background:#4A7C5F;width:65%"></div></div><div class="hv" id="vFamily">65</div></div>
+  <div class="hs"><div class="hl">Gossip</div><div class="hb"><div class="hf" id="bGossip" style="background:#C9A84C;width:20%"></div></div><div class="hv" id="vGossip">20</div></div>
+  <div class="hs"><div class="hl">Energy</div><div class="hb"><div class="hf" id="bEnergy" style="background:#C17878;width:80%"></div></div><div class="hv" id="vEnergy">80</div></div>
+  <div class="hs"><div class="hl">Indep.</div><div class="hb"><div class="hf" id="bIndep" style="background:#7B9ED9;width:70%"></div></div><div class="hv" id="vIndep">70</div></div>
+  <div class="hwk">Week <span id="wkNum">1</span></div>
+  <button class="wabtn" onclick="openWA()"><span class="ndot"></span>WA <span id="waBadge">5</span></button>
+</div>
+
+<!-- WEEK MAP -->
+<div id="weekMap" class="screen">
+  <div class="wktitle" id="wmTitle">Week 1</div>
+  <div class="wksub" id="wmSub">Choose how to survive</div>
+  <div class="wkgrid" id="wmGrid"></div>
+</div>
+
+<!-- VN SCREEN -->
+<div id="vnScreen" class="screen">
+  <div class="vnscene"><div class="vnbg" id="vnBg"></div><div class="vnchars" id="vnChars"></div></div>
+  <div class="vntb">
+    <div class="vnspk" id="vnSpk"></div>
+    <div class="vntxt" id="vnTxt"></div>
+    <button class="vncont" id="vnBtn" onclick="nextLine()">▼</button>
+  </div>
+  <div class="vnchoices" id="vnChoices" style="display:none;"></div>
+</div>
+
+<!-- WHATSAPP -->
+<div id="wpScreen" class="screen">
+  <div id="wpList">
+    <div style="background:var(--wpd);padding:.7rem .9rem;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;">
+      <div style="display:flex;align-items:center;gap:.6rem;">
+        <button style="background:none;border:none;color:#fff;font-size:1.2rem;cursor:pointer;" onclick="closeWA()">←</button>
+        <span style="color:#fff;font-size:1rem;font-weight:600;">WhatsApp</span>
+      </div>
+      <span style="color:#9DE0C9;font-size:.72rem;">📡 Auntie Network™</span>
+    </div>
+    <div class="chatlist" id="chatListEl"></div>
+  </div>
+  <div id="wpChat" style="display:none;flex-direction:column;flex:1;min-height:0;">
+    <div class="wphead">
+      <button class="wpbk" onclick="closeChat()">←</button>
+      <div class="wpavs" id="chatAv"></div>
+      <div><div class="wpnm" id="chatNm"></div><div class="wpst" id="chatSt"></div></div>
+    </div>
+    <div class="wpmsgs" id="wpMsgEl"></div>
+    <div class="wpinr">
+      <input class="wpinp" id="wpInp" placeholder="Type a message..." onkeydown="if(event.key==='Enter')sendMsg()"/>
+      <button class="wpsend" onclick="sendMsg()">➤</button>
+    </div>
+  </div>
+</div>
+
+<!-- REP SCREEN -->
+<div id="repScreen" class="screen">
+  <div style="display:flex;align-items:center;gap:.7rem;width:100%;max-width:390px;margin:.8rem auto .2rem;">
+    <button style="background:none;border:none;color:#C9EDD5;font-size:1.3rem;cursor:pointer;" onclick="showScreen(G.prevScreen)">←</button>
+    <div style="font-family:'Playfair Display',serif;color:#F0D080;font-size:1.25rem;">Status Report</div>
+  </div>
+  <div class="repcard"><div id="repStats"></div><div id="gossipEl"></div></div>
+  <div style="margin-top:.9rem;max-width:390px;width:100%;">
+    <div style="background:rgba(255,255,255,.06);border:1px solid rgba(255,200,100,.18);border-radius:14px;padding:1.1rem;">
+      <div style="font-family:'Playfair Display',serif;color:#F0D080;font-size:.95rem;margin-bottom:.25rem;">Secret Compatibility</div>
+      <p style="color:#7BAF94;font-size:.73rem;margin-bottom:.85rem;font-style:italic;">What actually matters (not what biodatas say)</p>
+      <div id="compatEl"></div>
+    </div>
+  </div>
+  <button class="sbtn" style="margin:1.1rem 0;" onclick="showScreen(G.prevScreen)">Back</button>
+</div>
+
+<!-- PICK ENDING -->
+<div id="pickScreen" class="screen">
+  <div style="text-align:center;padding-top:.5rem;">
+    <div style="font-size:1.9rem;margin-bottom:.4rem;">🌙</div>
+    <div style="font-family:'Playfair Display',serif;color:#F0D080;font-size:1.55rem;">Week 5: The Question</div>
+    <div style="color:#9ED4B4;font-size:.84rem;margin:.4rem 0 .15rem;font-style:italic;">Arham finally asks:</div>
+    <div style="font-family:'Playfair Display',serif;color:#F0D080;font-size:1.05rem;margin-bottom:.4rem;">"What do YOU actually want?"</div>
+    <p style="color:#7BAF94;font-size:.77rem;max-width:300px;margin:0 auto;line-height:1.6;">Your choices shaped this moment. Now decide.</p>
+  </div>
+  <div class="pgrid" id="pickGrid"></div>
+</div>
+
+<!-- END SCREEN -->
+<div id="endScreen" class="screen">
+  <div class="endicon" id="endIcon"></div>
+  <div class="endtitle" id="endTitle"></div>
+  <div class="enddesc" id="endDesc"></div>
+  <div class="endstats" id="endStats"></div>
+  <button class="pbtn" onclick="resetGame()">Play Again</button>
+  <br><br>
+  <button class="sbtn" onclick="G.prevScreen='endScreen';showScreen('repScreen');renderRepScreen();">Full Story Stats</button>
+</div>
+
+<!-- MODAL -->
+<div class="movl" id="modal">
+  <div class="mbox" style="position:relative;">
+    <div class="mhd"><div class="mtitle" id="mTitle"></div><button class="mclose" onclick="closeModal()">✕</button></div>
+    <div class="mbody" id="mBody"></div>
+  </div>
+</div>
+<div id="toast"></div>
+
+<script>
+// =============================================================
+// GAME STATE
+// =============================================================
+const G = {
+  week: 1,
+  _weekScenePlayed: 0,
+  stats: { family: 65, gossip: 20, energy: 80, independence: 70 },
+  compat: { arham:0, maddy:0, topper:0, curls:0, crypto:0, gym:0, mama:0, canada:0 },
+  gossipLog: [],
+  done: [], // scenes completed
+  arhamMoments: 0,
+  prevScreen: 'weekMap',
+  curChat: null,
+  wpUnread: { ammi:true, family:true, arham:true, discord:true, hamza:true, aunty:true },
+  wpMsgs: {
+    ammi: [
+      {f:'in',s:'Ammi 💕',t:'Beta the rishta is TODAY. Please do not wear scrubs. 🙏',tm:'8:30 AM'},
+      {f:'in',s:'Ammi 💕',t:'Also your nani says smile more. I told her you are in med school. She said still.',tm:'8:48 AM'},
+      {f:'in',s:'Ammi 💕',t:'I left Nescafé on the table. Drink before you come. You look tired in photos when you do not have coffee.',tm:'9:10 AM'},
+    ],
+    family: [
+      {f:'in',s:'Baji 😒',t:'Zara your biodata photo looks stressed. Retake it.',tm:'11:00 AM'},
+      {f:'in',s:'Ammi 💕',t:'ZARA AHMED respond to your baji 😤',tm:'11:04 AM'},
+      {f:'in',s:'Chachu',t:'Found a very nice boy. His family owns three petrol pumps. Stable. Shall I forward? 😊',tm:'2:30 PM'},
+      {f:'in',s:'Phuppo',t:'I saw your Instagram study memes. Beta what will HIS family think about your priorities? 🙏',tm:'4:15 PM'},
+    ],
+    arham: [
+      {f:'in',s:'Arham',t:'crypto boy just said marriage has "asset allocation." i am retiring from hearing.',tm:'3:22 PM'},
+      {f:'in',s:'Arham',t:'still alive? answer only if the aunties have not collected your phone as evidence.',tm:'3:24 PM'},
+    ],
+    discord: [
+      {f:'in',s:'Maddy 💻',t:'found you in that random socialising server. everyone there speaks like they were raised by comment sections. you were the least alarming.',tm:'11:40 PM'},
+      {f:'in',s:'Maddy 💻',t:'for the record, i would never ask about roti output. i am from guangdong and own one rice cooker. that is the full kitchen department.',tm:'11:42 PM'},
+      {f:'in',s:'Maddy 💻',t:'also correct take on 3-in-1. people who call it unserious usually own one tiny spoon and a personality problem.',tm:'11:55 PM'},
+    ],
+    aunty: [
+      {f:'in',s:'Aunty Shabnam 🕵️',t:'Beta I heard you refused the doctor\'s son? He drives a BMW. A BMW beta. 😮',tm:'6:00 PM'},
+      {f:'in',s:'Aunty Rizwana 🕵️',t:'FORWARD her bio to my Waseem\'s mother. He just got Canadian PR 🇨🇦',tm:'6:03 PM'},
+      {f:'in',s:'Aunty Shabnam 🕵️',t:'Zara beta your ammi tells me you want to finish MBBS first. Beta finish after marriage also possible 🤗',tm:'6:09 PM'},
+    ],
+    hamza: [
+      {f:'in',s:'Hamza 📚',t:'Sharing the week 2 clinical notes. Not for you specifically. For the group. You happen to be in it.',tm:'10:15 PM'},
+      {f:'in',s:'Hamza 📚',t:'Your annotation on the renal case was more comprehensive than mine. I am noting this factually.',tm:'10:22 PM'},
+    ]
+  }
+};
+
+// =============================================================
+// UTILS
+// =============================================================
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  const el = document.getElementById(id);
+  if (!el) { console.error('Missing screen:', id); return; }
+  el.classList.add('active');
+  const hudOk = ['vnScreen','weekMap','repScreen','pickScreen'].includes(id);
+  document.getElementById('hud').style.display = hudOk ? 'flex' : 'none';
+  if (id === 'weekMap') renderWeekMap();
+}
+
+function toast(msg, dur) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), dur || 3200);
+}
+
+function updateHUD() {
+  const s = G.stats;
+  ['family','gossip','energy','independence'].forEach(k => {
+    const cap = k.charAt(0).toUpperCase() + k.slice(1);
+    const bar = document.getElementById('b' + cap);
+    const val = document.getElementById('v' + cap);
+    if (bar) bar.style.width = s[k] + '%';
+    if (val) val.textContent = s[k];
+  });
+  document.getElementById('wkNum').textContent = G.week;
+  const unread = Object.values(G.wpUnread).filter(Boolean).length;
+  document.getElementById('waBadge').textContent = unread;
+}
+
+function clamp(v) { return Math.min(100, Math.max(0, v)); }
+
+function applyStat(changes) {
+  if (!changes) return;
+  Object.keys(changes).forEach(k => {
+    if (k === 'compat') {
+      Object.keys(changes.compat).forEach(ck => {
+        G.compat[ck] = clamp((G.compat[ck] || 0) + changes.compat[ck]);
+      });
+    } else if (k in G.stats) {
+      G.stats[k] = clamp(G.stats[k] + changes[k]);
+    }
+  });
+  updateHUD();
+}
+
+// =============================================================
+// WEEK MAP
+// =============================================================
+const ROUTES = {
+  arham: { icon:'🌿', name:'Arham', compat:'arham', sprite:'arham', bg:'wedding', titles:['Tea Spill Alibi','Coffee Ratio','Hallway Debrief','Library Silence','Family Dinner','Midnight Question','No Announcement'],
+    scenes:[
+      ['Arham knocks over tea exactly three feet from Aunty Shabnam. Nobody can prove intent.','He appears beside you like a quiet legal loophole.','Zara: You planned that.','Arham: Poorly, if anyone asks.','Zara: You are alarmingly useful.','Arham: I prefer selectively competent.'],
+      ['He hands you Nescafé without asking. Correct ratio, low drama.','Zara: You keep doing that.','Arham: Making coffee? Revolutionary behaviour.','Zara: Noticing.','Arham: You make a face when people get it wrong. It is not subtle.','Zara: I have been betrayed by milk powder before.'],
+      ['The aunties debate whether your silence means attitude or shyness.','Arham: They have chosen attitude. Congratulations.','Zara: Finally, accurate reporting.','Arham: Your family thinks I am too quiet.','Zara: Mine thinks I am too much. Between us, we average acceptable.','Arham: Horrifying.'],
+      ['You study in the same library corner. Nobody calls it a date because both of you own shame.','Arham slides over a highlighted page.','Zara: Helpful or showing off?','Arham: Yes.','Zara: That was almost charming.','Arham: I will recover.'],
+      ['At dinner, a cousin asks what kind of husband you want. The table performs silence.','Arham: Someone who lets her finish a sentence would be a start.','Zara looks at him. He looks at his plate.','Zara: Bold.','Arham: I panicked and told the truth.','Zara: Dangerous hobby.'],
+      ['11:47 PM. Your phone lights up.','Arham: are you awake','Zara: unfortunately','Arham: what do you actually want, Zara? not the biodata answer.','Zara: I do not know. I only know I am tired of being translated.','Arham: then start there.'],
+      ['He does not confess. You do not either. Very mature. Very annoying.','He brings coffee. You move your books so he can sit.','Zara: We are being suspicious.','Arham: We are sitting. South Asian families find this advanced.','Zara: No announcement.','Arham: Obviously. Let them work for it.']
+    ]},
+  maddy: { icon:'💻', name:'Maddy', compat:'maddy', sprite:'maddy', bg:'discord', titles:['Server Menace','First Meet','Group Call','Dinner Test','Boundary Check','Quiet Apology','Equal Volume'],
+    scenes:[
+      ['The random socialising server is doing what it does best: lowering faith in strangers.','Maddy: one guy just said empathy is a soft skill. bleak.','Zara: He is probably someone\'s son.','Maddy: statistically tragic.','Zara: You are from Guangdong and somehow more fluent in auntie nonsense than half my cousins.','Maddy: diaspora survival curriculum.'],
+      ['He walks in with Nescafé 3-in-1 and the calm of a man who knows his hair is working.','Maddy: Duty free. For diplomacy.','Zara: You remembered.','Maddy: You threatened a coffee snob in all caps. It stayed with me.','Zara: I was measured.','Maddy: You said "may your kettle betray you."'],
+      ['You join a server call together. A stranger explains masculinity for twelve minutes.','Maddy: I miss silence.','Zara: I miss when people had shame.','Maddy: You want me to mute him?','Zara: No. I want to watch him collapse under his own sentence.','Maddy: Fair. Educational.'],
+      ['At dinner, Maddy answers a question aimed at you. Fast. Smooth. Too smooth.','Zara: I had that.','Maddy: I know. I was helping.','Zara: It felt like being edited live.','Maddy goes still.','Maddy: Okay. That landed badly.'],
+      ['He texts first, no joke attached. Rare specimen.','Maddy: when I take over, does it feel like I am protecting you or managing you?','Zara: Managing. With good hair.','Maddy: Brutal. useful.','Zara: You asked.','Maddy: I did. Terrible choice. Continue.'],
+      ['He comes to the next gathering and does not answer for you once. The restraint is visible.','A cousin asks a stupid question. Maddy physically grips his glass.','Zara: You look like you are buffering.','Maddy: I am respecting your autonomy and suffering immensely.','Zara: Good. Character development hurts.','Maddy: This is why people avoid growth.'],
+      ['Later, he apologises without turning it into a TED Talk.','Maddy: I like being useful. Sometimes I confuse that with being needed.','Zara: I noticed.','Maddy: I know. Annoying of you.','Zara: Extremely.','Maddy: Equal volume from now on?']
+    ]},
+  topper: { icon:'📚', name:'Hamza', compat:'topper', sprite:'topper', bg:'hospital', titles:['0.2 Percent','Notes War','Clinical Round','Library Truce','Almost Compliment','Aunty Alert','Better Rival'],
+    scenes:[
+      ['Hamza appears in your study group like an academic threat with glasses.','Hamza: Still colour-coded?','Zara: Still allergic to warmth?','Hamza: Efficient people do not need warmth.','Zara: Efficient people also sleep. Try it once.','Hamza: Unverified claim.'],
+      ['He returns your notes with three corrections and one silent underline.','Zara: Is this flirting or vandalism?','Hamza: Peer review.','Zara: Peer review usually has manners.','Hamza: Your renal summary was good.','Zara: There it is. A medical event.'],
+      ['On clinical rounds, you answer before him. His eyebrow moves half a millimetre.','Hamza: Correct.','Zara: Try not to sound devastated.','Hamza: I am processing.','Zara: At your speed, I have time for lunch.','Hamza: Your confidence is poorly referenced.','Zara: And yet correct.'],
+      ['Hospital library, 11 PM. He places a Nescafé beside your textbook.','Zara: Bribe?','Hamza: Hydration strategy.','Zara: This is coffee powder.','Hamza: Morale strategy.','Zara: Better.'],
+      ['He finds one mistake in your case study. You find four in his. Peace was never an option.','Hamza: Four is excessive.','Zara: Accuracy is rarely convenient.','Hamza: You enjoyed that.','Zara: Deeply.','Hamza: Same. Unfortunately.'],
+      ['Ammi texts: who is Hamza? The lowercase question mark is somehow worse.','Zara: My family has detected you.','Hamza: Because of the library?','Zara: Because my baji smelled academic tension.','Hamza: That is not a recognised diagnostic category.','Zara: In this house, it is.'],
+      ['Before exams, he sends you his best notes without commentary. Suspiciously tender.','Zara: No insult attached?','Hamza: I am capable of restraint.','Zara: Since when?','Hamza: Since you improved my differential diagnosis.','Zara: That was almost romantic.','Hamza: I will deny it under oath.']
+    ]},
+  crypto: { icon:'💰', name:'Farhan', compat:'crypto', sprite:'crypto', bg:'drawing_room', titles:['Asset Class','Roti Index','Pitch Deck','Market Correction','Soft Landing','Exit Clause','Final Audit'],
+    scenes:[
+      ['Farhan introduces himself and immediately uses the phrase "marriage market."','Zara: I was hoping that was illegal.','Farhan: I mean market in the economic sense.','Zara: Somehow worse.','Farhan: I value transparency.','Zara: I value exits.'],
+      ['His mother asks about rotis. Farhan takes notes. Actual notes.','Zara: Please tell me you are not building a dashboard.','Farhan: Domestic expectations should be measurable.','Zara: So should silence. Try achieving some.','Farhan blinks.','Aunty Shabnam stops chewing.'],
+      ['He sends a compatibility spreadsheet. One tab is called Wife Metrics.','Zara: Farhan. No.','Farhan: It is a beta version.','Zara: So is your personality.','Farhan: Feedback accepted.','Zara: That was not feedback. That was a warning label.'],
+      ['At a cafe, the crypto market drops mid-conversation. He goes pale.','Zara: Your long-term asset looks nauseous.','Farhan: Volatility is normal.','Zara: For markets. Not for cheek colour.','Farhan: I may need water.','Zara: Diversify into breathing.'],
+      ['He tries again, this time without slides. Small miracle.','Farhan: I realised I talk like a funding round.','Zara: You do. With hair gel.','Farhan: I am attempting a correction.','Zara: Good. Start with one human sentence.','Farhan: I was nervous.'],
+      ['His mother asks if you will "adjust." Farhan surprises everyone by answering first.','Farhan: Ammi, that is not a fair question.','Zara: Look at that. A market correction.','Farhan: Please do not call me that.','Zara: Too late. Filed.','Farhan smiles despite himself.'],
+      ['Final meeting. He brings no spreadsheet. Just tea. Growth, apparently, has props.','Farhan: I still like systems.','Zara: Systems are fine. People are not portfolios.','Farhan: I know that now. Mostly.','Zara: Mostly is not marriage-ready.','Farhan: Fair audit.']
+    ]},
+  gym: { icon:'💪', name:'Rehman', compat:'gym', sprite:'gym', bg:'gym', titles:['Macro Window','Selfie Reflex','Leg Day Logic','Soft Spot','Public Humbling','Actual Listening','Cooldown'],
+    scenes:[
+      ['Rehman arrives with a shaker bottle and the confidence of a sponsored post.','Zara: Is the bottle also here for rishta?','Rehman: Nutrition timing matters.','Zara: So does reading the room.','Rehman: I am very disciplined.','Zara: Tragic use of discipline.'],
+      ['He opens his camera mid-conversation. Again.','Zara: Are we interrupting your relationship with yourself?','Rehman: Progress should be documented.','Zara: So should crimes, but quietly.','Rehman lowers the phone.','A historic first.'],
+      ['He invites you to a "wellness walk" that is absolutely just a lecture with steps.','Rehman: Marriage is like training. Consistency. Recovery. Form.','Zara: And consent, ideally.','Rehman: Obviously.','Zara: You would be shocked how optional men make obvious things.'],
+      ['His younger sister appears and roasts him with surgical calm.','Sister: He was not born like this. He watched two podcasts.','Zara: That explains the damage.','Rehman: I am standing here.','Sister: Unfortunately.','Zara: I like her.'],
+      ['At a family dinner, he starts to perform. You cut in before the TED Talk escapes.','Zara: Rehman. Normal volume. Normal sentence.','Rehman: Right. Sorry.','Zara: Good. Continue as a person.','Rehman: I get nervous and become a brand.','Zara: We noticed.'],
+      ['He asks an actual question and waits for the answer. The room survives.','Rehman: What part of medicine do you like?','Zara: The part where bodies tell the truth eventually.','Rehman: That is dark.','Zara: Accurate.','Rehman: I can respect accurate.'],
+      ['Final check-in. No shaker. No selfie. Mildly unsettling.','Zara: Did you forget your props?','Rehman: Retired them for the evening.','Zara: Bold. Who are you now?','Rehman: Still figuring that out.','Zara: Better answer than "sigma."']
+    ]},
+  mama: { icon:'🩺', name:'Dr. Khalid', compat:'mama', sprite:'doctor', bg:'drawing_room', titles:['Board of Directors','Private Text','Horror Films','Small Rebellion','Clinic Day','Mother Boundary','Own Voice'],
+    scenes:[
+      ['Ammi: PERFECT boy, beta. Doctor. MBBS plus MD. His mother is very sweet.','His mother is also present. At the rishta. Sitting directly next to him. She nods in real time.','Dr. Khalid: I studied at... one second, Ammi remembers dates better.','Dr. Khalid\'s Mother: Aga Khan. Top of class. Very responsible. Still eats home-cooked only. Very good habits.','Zara: So, Dr. Khalid, what do you like to do outside work?','Dr. Khalid: I... um...','Dr. Khalid\'s Mother: He likes reading. Namaaz five times. Gym on Tuesdays. We go to Murree every summer.','Zara: Dr. Khalid. Without consulting the board of directors. What do you like?','Dr. Khalid: (long pause) ...Ammi, cricket or football?','Dr. Khalid\'s Mother: Cricket. We do not watch football.'],
+      ['He texts later: "I am sorry about Ammi." No emoji. Serious times.','Khalid: She gets nervous.','Zara: For you?','Khalid: For the idea of me.','Zara: That is a very crowded room for one person.','Khalid: Yes.'],
+      ['He admits he loves horror movies. His mother thinks he likes documentaries.','Zara: That is not a personality. That is a hostage situation.','Khalid: I know.','Zara: What is your favourite?','Khalid: The one where the house is haunted by expectations.','Zara: So, your house.'],
+      ['At the next meeting, his mother starts answering. He interrupts. Barely, but it counts.','Khalid: Ammi, I can say this one.','The room freezes like someone unplugged tradition.','Zara: Good start.','Khalid: I like cricket and horror films. Separately.','Zara: Groundbreaking honesty.'],
+      ['You see him at clinic. Competent, calm, almost unrecognisable without commentary.','Zara: You are different here.','Khalid: Patients let me finish sentences.','Zara: Luxury.','Khalid: I am trying to bring that home.','Zara: Bring backup.'],
+      ['His mother asks if you are "too outspoken." Khalid answers before you can.','Khalid: I think she is appropriately spoken.','Zara: That was almost a boundary.','Khalid: I have been practicing.','Zara: On whom?','Khalid: The mirror. It was hostile.'],
+      ['Final meeting. His mother waits outside for ten whole minutes. Everyone pretends not to notice.','Khalid: I asked for time.','Zara: And the ceiling did not fall.','Khalid: Not yet.','Zara: Proud of you. Slightly.','Khalid: I will take slightly.']
+    ]},
+  canada: { icon:'🇨🇦', name:'Imran', compat:'canada', sprite:'canada', bg:'cafe', titles:['PR Pitch','Weather Unit','Homesick','Paperwork Boy','No Brochure','Actual Memory','Return Ticket'],
+    scenes:[
+      ['Imran opens with immigration status. Not hello. Status.','Zara: I live here. Geographically, emotionally, against advice.','Imran: I just plan ahead.','Zara: You plan so far ahead you skipped manners.','Imran: Fair. Hello.','Zara: Delayed, but accepted.'],
+      ['He explains Canadian weather like it personally sponsored him.','Imran: The cold teaches discipline.','Zara: So does family WhatsApp. Cheaper too.','Imran: You joke, but winter is serious.','Zara: So is this samosa. Focus.'],
+      ['He goes quiet when someone mentions home food. First genuine silence from him.','Zara: You miss it.','Imran: The food?','Zara: The noise. The inconvenience. Being known without explaining.','Imran: Maybe.','Zara: Terrible answer. Honest though.'],
+      ['He sends you licensing links at 2 AM. Romance is dead and fully documented.','Zara: Is this flirting or immigration consultancy?','Imran: Both?','Zara: Pick a worse answer.','Imran: I worry plans disappear if I stop holding them.','Zara: That one was better.'],
+      ['At dinner, he does not mention PR for twenty minutes. Everyone grows concerned.','Zara: Are you unwell?','Imran: I am trying to be present.','Zara: Without a pamphlet?','Imran: Painful, yes.','Zara: Continue.'],
+      ['He tells you about leaving Guangdong food spots behind for Canadian grocery aisles. Then laughs at himself.','Imran: I became a person who compares yogurt prices.','Zara: Dark path.','Imran: I thought stability would feel less lonely.','Zara: Sometimes it is just loneliness with paperwork.'],
+      ['Final conversation. He talks about coming back for a while. Not as defeat. As choice.','Imran: I built a life there. I can still want parts of here.','Zara: Good. Nuance finally got a visa.','Imran: You are brutal.','Zara: Efficient.','Imran: I like efficient.']
+    ]},
+  curls: { icon:'💔', name:'Omer', compat:'curls', sprite:'curls', bg:'cafe', titles:['Old Crush','Bare Minimum','Diary Crime','Ex Monologue','Better Question','Accountability','Standards Loaded'],
+    scenes:[
+      ['Omer appears with the same curls and one evolved sentence. You remember being thirteen and forgive nothing.','Omer: I always believed women should work.','Zara: Congratulations on discovering 1998.','Omer: I mean, not all men think that.','Zara: Please do not make me defend all men.'],
+      ['He explains his feminism in a way that suggests he has met it twice.','Omer: I read essays. Threads also.','Zara: Threads are not books.','Omer: Some are long.','Zara: So are menus.','Omer: Fair.'],
+      ['You find an old diary page with his name in hearts. Evidence of youth and low standards.','Zara: I need legal immunity for being thirteen.','Omer: You liked me?','Zara: Past tense is doing heroic work.','Omer: Ouch.','Zara: Historically accurate.'],
+      ['He talks about his ex for twenty minutes and calls it vulnerability.','Zara: Did you ask her anything, ever?','Omer: I listened.','Zara: Waiting for your turn is not listening.','Omer: That is harsh.','Zara: That is notes.'],
+      ['He tries again. One question. No monologue. The bar is underground but moving.','Omer: What did you want to be before medicine?','Zara: A person with fewer aunties.','Omer: Reasonable.','Zara: Your turn. One sentence.','Omer: Less impressive than I pretend.'],
+      ['At a group hangout, he starts to perform being modern. Then stops himself.','Omer: I was about to say something unbearable.','Zara: Growth is recognising the symptom.','Omer: Can I recover?','Zara: Eventually. Quietly.','Omer: I can do quietly. Maybe.'],
+      ['Final conversation. He is less charming, more honest. Annoyingly, that is better.','Omer: I think I liked being liked more than I liked knowing people.','Zara: That is bleak.','Omer: Yes.','Zara: Also useful.','Omer: Standards loaded now?','Zara: Fully.']
+    ]}
+};
+
+const ROUTE_ORDER = ['arham','maddy','topper','crypto','gym','mama','canada','curls'];
+
+const ROUTE_FOLLOWUPS = {
+  arham: [
+    ['Zara: Do you always solve problems by becoming furniture near them?','Arham: Only when the furniture has better social instincts than the guests.','Zara: Low bar.','Arham: Still cleared it.'],
+    ['Zara: You know this makes you suspiciously dependable.','Arham: I can be less useful if that helps.','Zara: Do not weaponise incompetence. Men already overuse it.','Arham: Fair. Retiring the concept.'],
+    ['Zara: You never ask the obvious questions.','Arham: The obvious questions are usually traps wearing perfume.','Zara: That was almost poetic.','Arham: I apologise.'],
+    ['Zara: We are very good at silence.','Arham: It is underrated. People keep ruining it with opinions.','Zara: Especially relatives.','Arham: Relatives are opinions with snacks.'],
+    ['Zara: You defended me in front of everyone.','Arham: Barely. I used one sentence.','Zara: In this family, one sentence is civil disobedience.','Arham: Then I am honoured to be mildly criminal.'],
+    ['Zara: You asked what I wanted like the answer would not scare you.','Arham: It might. Still better than guessing wrong.','Zara: That is annoyingly healthy.','Arham: I contain multitudes. Quietly.'],
+    ['Zara: If they ask, we are friends.','Arham: Correct. Suspiciously coordinated friends.','Zara: With beverage logistics.','Arham: And no public statements.']
+  ],
+  maddy: [
+    ['Maddy: You have a very calm way of judging people.','Zara: Thank you. It is mostly sleep deprivation.','Maddy: Looks expensive.','Zara: It is. Medical school billed me directly.'],
+    ['Zara: You brought coffee like an apology for existing online.','Maddy: Online is a crime scene. I am making reparations.','Zara: With Nescafé?','Maddy: I work within my skill set.'],
+    ['Maddy: I muted him.','Zara: I said I wanted to watch.','Maddy: He said "female intuition" twice. I acted in public interest.','Zara: The court may allow it.'],
+    ['Maddy: I thought stepping in was useful.','Zara: It was efficient. That is not the same thing.','Maddy: Brutal distinction.','Zara: Useful one.'],
+    ['Maddy: I keep thinking about what you said.','Zara: Uncomfortable?','Maddy: Deeply. So probably correct.','Zara: Tragic, when accountability has evidence.'],
+    ['Zara: You did not answer for me today.','Maddy: I aged seven years.','Zara: Proud of you. Conditionally.','Maddy: I accept probation.'],
+    ['Maddy: Equal volume does not mean I disappear, right?','Zara: No. It means you stop narrating over me.','Maddy: Manageable. Humbling.','Zara: Good order.']
+  ],
+  topper: [
+    ['Hamza: Your handwriting has improved.','Zara: That sounded painful for you.','Hamza: Compliments are inefficient.','Zara: And yet here you are, wasting time beautifully.'],
+    ['Zara: You marked this like an examiner with unresolved childhood issues.','Hamza: The diagram was unclear.','Zara: The diagram had personality.','Hamza: Medicine discourages personality in arteries.'],
+    ['Hamza: You answered quickly.','Zara: Try to survive the shock.','Hamza: I am adapting.','Zara: Evolution is beautiful.'],
+    ['Zara: Why do you always bring two coffees?','Hamza: Buying one looked selfish.','Zara: Buying two looks suspicious.','Hamza: That is an unfortunate diagnostic overlap.'],
+    ['Hamza: Four mistakes was unnecessary.','Zara: Accuracy has no manners.','Hamza: You enjoyed saying that.','Zara: I enjoy being right. Different hobby.'],
+    ['Hamza: Your baji is terrifying.','Zara: She has no degree but excellent clinical suspicion.','Hamza: I respect the methodology.','Zara: She will be unbearable when I tell her.'],
+    ['Zara: You sent your best notes.','Hamza: Temporary lapse in self-preservation.','Zara: Cute.','Hamza: I reject the adjective.']
+  ],
+  crypto: [
+    ['Farhan: I can see this is not landing.','Zara: It landed. On someone else. Far away.','Farhan: Useful feedback.','Zara: Again, warning label.'],
+    ['Zara: Why are there columns?','Farhan: To organise thoughts.','Zara: About my domestic output?','Farhan: I now hear it. It is bad.'],
+    ['Farhan: I deleted Wife Metrics.','Zara: From the laptop or from your soul?','Farhan: Laptop first. Soul is syncing.','Zara: Cloud backup worries me.'],
+    ['Farhan: The market recovered.','Zara: Did your personality?','Farhan: Slowly.','Zara: Good. Volatility remains high.'],
+    ['Farhan: Human sentence. I was nervous.','Zara: See? No graph required.','Farhan: I did almost make one.','Zara: Do not confess crimes mid-recovery.'],
+    ['Zara: You contradicted your mother.','Farhan: I did. I may need a chair.','Zara: You are sitting.','Farhan: Emotionally, another chair.'],
+    ['Farhan: Fair audit.','Zara: You are still saying audit.','Farhan: Fair conversation?','Zara: Better. Painful, but better.']
+  ],
+  gym: [
+    ['Rehman: You really hate the bottle.','Zara: I hate what it represents.','Rehman: Protein?','Zara: Men turning every room into a performance review.'],
+    ['Zara: You lowered the phone. I almost clapped.','Rehman: Please do not. I would make it content.','Zara: Self-awareness. Dangerous development.','Rehman: I am trying.'],
+    ['Rehman: Consent, obviously.','Zara: Say it like you know it, not like you found it in a caption.','Rehman: Fair. Consent. Always.','Zara: Better. Keep going.'],
+    ['Sister: If he says discipline again, throw water.','Rehman: Why is everyone violent today?','Zara: We are not violent. We are edited for time.','Sister: I like her.'],
+    ['Rehman: I become a brand when nervous.','Zara: At least you know.','Rehman: Do I get points for that?','Zara: You get probation.'],
+    ['Zara: You waited for the answer.','Rehman: It felt weird.','Zara: Listening often does, at first.','Rehman: That was rude. Accurate, though.'],
+    ['Rehman: No props tonight.','Zara: I am uneasy.','Rehman: Same. But quieter.','Zara: Quieter is the whole personality upgrade.']
+  ],
+  mama: [
+    ['Zara: Does he get a turn, or is this a subscription service?','Dr. Khalid: I can answer. Eventually.','Dr. Khalid\'s Mother: He is shy.','Zara: He is right there. You can let him load.'],
+    ['Khalid: I know it looked bad.','Zara: It looked rehearsed. By someone else.','Khalid: That is worse.','Zara: It is more accurate.'],
+    ['Khalid: The horror film thing is embarrassing.','Zara: Compared to asking your mother what sport you like? No.','Khalid: Fair. Painful.','Zara: Medicine works that way sometimes.'],
+    ['Khalid: I spoke for myself.','Zara: You did. Small sentence, large earthquake.','Khalid: I was shaking.','Zara: Still counts.'],
+    ['Zara: Clinic-you is very different.','Khalid: Clinic-me has authority. Home-me has choreography.','Zara: Then stop dancing.','Khalid: Working on it.'],
+    ['Khalid: Appropriately spoken sounded odd.','Zara: It sounded like a man assembling a spine in public.','Khalid: That is... positive?','Zara: For this family, yes.'],
+    ['Khalid: Ten minutes alone felt illegal.','Zara: And yet no one arrested you.','Khalid: My mother might later.','Zara: Build stamina.']
+  ],
+  canada: [
+    ['Imran: I deserved that.','Zara: Yes. But hello was nice once it arrived.','Imran: Delayed courtesy.','Zara: Immigration processing times, apparently.'],
+    ['Zara: If you say wind chill again, I am leaving.','Imran: It matters.','Zara: So does personality. Lead with that.','Imran: Harsh climate here too, I see.'],
+    ['Imran: I do miss being known.','Zara: Then say that instead of naming provinces.','Imran: Provinces are safer.','Zara: Safer is not the same as alive.'],
+    ['Imran: Both was a bad answer.','Zara: Historically bad. Preserved in archives.','Imran: I panic-plan.','Zara: There. Actual information.'],
+    ['Zara: Twenty minutes, no PR.','Imran: I deserve a medal.','Zara: You deserve continued observation.','Imran: Strict.','Zara: Accurate.'],
+    ['Imran: Loneliness with paperwork is rude.','Zara: Was it wrong?','Imran: No. That is the rude part.','Zara: I specialise.'],
+    ['Imran: Nuance got a visa.','Zara: Temporary entry. Do not overstay.','Imran: I will renew honestly.','Zara: That was almost charming.']
+  ],
+  curls: [
+    ['Omer: 1998 feels unfair.','Zara: You opened with "women should work." I was generous.','Omer: Point taken.','Zara: Frame it.'],
+    ['Omer: Some threads are thoughtful.','Zara: Some samosas are structural engineering. Still not a building.','Omer: You are hard to impress.','Zara: Recently, yes. Thankfully.'],
+    ['Omer: Past tense hurt.','Zara: Present tense would be worse.','Omer: For whom?','Zara: Everyone with taste.'],
+    ['Omer: Waiting for your turn is not listening. That stayed.','Zara: Good. It should pay rent.','Omer: I do that a lot.','Zara: Awareness. First floor above the basement.'],
+    ['Omer: Less impressive than I pretend.','Zara: Better than pretending harder.','Omer: That is depressing.','Zara: Also efficient.'],
+    ['Omer: Quietly is difficult.','Zara: Then practice where nobody has to applaud you.','Omer: That is the point, isn\'t it?','Zara: Stunning. He learns.'],
+    ['Omer: Old software update is brutal.','Zara: Necessary patch.','Omer: Did I at least improve?','Zara: Yes. That does not make you the choice.']
+  ]
+};
+
+function routeOption(key, weekIndex) {
+  const r = ROUTES[key];
+  const sceneNo = weekIndex + 1;
+  return {
+    icon: r.icon,
+    name: `${r.name}: ${r.titles[weekIndex]}`,
+    desc: `Route event ${sceneNo}/7`,
+    key: `${key}-${sceneNo}`,
+    fn: () => playRoute(key, weekIndex)
+  };
+}
+
+function routeWeek(weekIndex) {
+  const moods = [
+    ['Week 1: First Contact', 'Everyone enters. Nobody behaves.'],
+    ['Week 2: Pattern Recognition', 'The red flags start wearing name tags.'],
+    ['Week 3: Routine Events', 'Hospital, family dinners, server calls, repeat.'],
+    ['Week 4: Pressure Week', 'The candidates reveal what they do under stress.'],
+    ['Week 5: Cracks', 'Charm is cute until it becomes a habit.'],
+    ['Week 6: Boundary Tests', 'Zara stops letting people speak over the truth.'],
+    ['Week 7: Final Route Events', 'Last chances before the decision.']
+  ];
+  return {
+    title: moods[weekIndex][0],
+    sub: `${moods[weekIndex][1]} Finish every route event to unlock the next week.`,
+    opts: [
+      ...ROUTE_ORDER.map(k => routeOption(k, weekIndex)),
+      {icon:'📱', name:'WhatsApp Inbox', desc:'Side messages and auntie weather', fn: openWA},
+      {icon:'📊', name:'Status Check', desc:'Current damage report', fn: ()=>openRep()},
+    ]
+  };
+}
+
+const WEEKS = [
+  ...Array.from({length:7}, (_, i) => routeWeek(i)),
+  { title:'Week 8: Decision Week', sub:'You have seen the patterns. Choose what Zara actually wants.',
+    opts:[
+      {icon:'🌿', name:'Choose an Ending', desc:'Pick from unlocked routes and independent endings', fn: showPickEnding},
+      {icon:'📱', name:'One Last Message', desc:'Final WhatsApp before you decide', fn: openWA},
+      {icon:'🎲', name:'Let Fate Decide', desc:'The game picks based on route stats', fn: autoEnding},
+      {icon:'📊', name:'Full Story Stats', desc:'Review everything before deciding', fn: ()=>openRep()},
+    ]
+  }
+];
+
+function renderWeekMap() {
+  const w = WEEKS[Math.min(G.week - 1, WEEKS.length - 1)];
+  document.getElementById('wmTitle').textContent = w.title;
+  document.getElementById('wmSub').textContent = w.sub;
+  const grid = document.getElementById('wmGrid');
+  grid.innerHTML = '';
+  w.opts.forEach(opt => {
+    const el = document.createElement('div');
+    const completed = opt.key && G.done.includes(opt.key);
+    el.className = 'wkopt fi';
+    if (completed) el.style.opacity = '.55';
+    el.innerHTML = `<div class="wkicon">${completed ? '✓' : opt.icon}</div><div class="wkname">${opt.name}</div><div class="wkdesc">${completed ? 'Completed' : opt.desc}</div>`;
+    el.onclick = opt.fn;
+    grid.appendChild(el);
+  });
+}
+
+function openRep() {
+  G.prevScreen = 'weekMap';
+  showScreen('repScreen');
+  renderRepScreen();
+}
+
+function startGame() {
+  spawnStars();
+  showScreen('weekMap');
+  updateHUD();
+  toast('First rishta meeting tomorrow.\nAmmi has already ironed your dupatta. 😰');
+}
+
+function spawnStars() {
+  const sf = document.getElementById('starField');
+  if (!sf || sf.children.length > 0) return;
+  for (let i = 0; i < 55; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    s.style.cssText = `left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${(Math.random()*3).toFixed(1)}s`;
+    sf.appendChild(s);
+  }
+}
+
+// =============================================================
+// VN ENGINE
+// =============================================================
+const BGSTYLS = {
+  drawing_room: 'linear-gradient(180deg,#5C3820 0%,#3D2210 40%,#2C1810 85%)',
+  cafe:         'linear-gradient(180deg,#2A1508 0%,#4A2810 42%,#3A2010 100%)',
+  garden:       'linear-gradient(180deg,#7EC8E3 0%,#A8D8A0 48%,#3D6B40 72%,#1B3A2D 100%)',
+  gym:          'linear-gradient(180deg,#0A0A1A 0%,#0F1530 42%,#1A1A3E 100%)',
+  hospital:     'linear-gradient(180deg,#D0E8F5 0%,#B5D5EB 42%,#8ABCD8 100%)',
+  library:      'linear-gradient(180deg,#2A1A08 0%,#5A3820 46%,#3A2510 100%)',
+  night:        'linear-gradient(180deg,#050510 0%,#0F0F2A 42%,#1A1A3A 100%)',
+  wedding:      'linear-gradient(180deg,#2A0A1E 0%,#5A1A3A 42%,#8A3A5A 62%,#C9A84C 100%)',
+  discord:      'linear-gradient(180deg,#1A1A2E 0%,#23233A 42%,#2C2C4E 100%)',
+};
+
+let VN = { lines: [], idx: 0, cb: null };
+
+function playScene(lines, bg, chars, cb, isWeekMain) {
+  VN = { lines, idx: 0, cb: cb || null, isWeekMain: !!isWeekMain };
+  document.getElementById('vnBg').style.cssText =
+    `position:absolute;inset:0;background:${BGSTYLS[bg] || BGSTYLS.drawing_room};`;
+  drawChars(chars || []);
+  showScreen('vnScreen');
+  document.getElementById('hud').style.display = 'flex';
+  document.getElementById('vnChoices').style.display = 'none';
+  showLine();
+}
+
+function drawChars(chars) {
+  const c = document.getElementById('vnChars');
+  c.innerHTML = '';
+  chars.forEach(ch => {
+    const sp = SPR[ch.id];
+    if (!sp) return;
+    const w = document.createElement('div');
+    w.style.cssText = `display:inline-block;transform:scale(${ch.scale||.8}) ${ch.flip?'scaleX(-1)':''};`;
+    w.innerHTML = sp(ch.dim || false);
+    c.appendChild(w);
+  });
+}
+
+function showLine() {
+  const line = VN.lines[VN.idx];
+  if (!line) { finishScene(); return; }
+  document.getElementById('vnSpk').textContent = line.speaker || '';
+  document.getElementById('vnChoices').style.display = 'none';
+  document.getElementById('vnBtn').style.display = 'inline';
+  typeText(line.text || '');
+  if (line.stat) applyStat(line.stat);
+  if (line.effect === 'arham') G.arhamMoments++;
+  if (line.effect === 'gossip') G.gossipLog.push('Signal detected in Auntie Network...');
+}
+
+let typer = null;
+function typeText(txt) {
+  if (typer) clearInterval(typer);
+  const el = document.getElementById('vnTxt');
+  el.textContent = ''; let i = 0;
+  typer = setInterval(() => { el.textContent += txt[i] || ''; i++; if (i >= txt.length) clearInterval(typer); }, 19);
+}
+
+function nextLine() {
+  const line = VN.lines[VN.idx];
+  if (line && line.choices) { showChoices(line.choices); return; }
+  VN.idx++;
+  if (VN.idx >= VN.lines.length) finishScene();
+  else showLine();
+}
+
+function showChoices(choices) {
+  document.getElementById('vnBtn').style.display = 'none';
+  const box = document.getElementById('vnChoices');
+  box.innerHTML = ''; box.style.display = 'flex';
+  choices.forEach(ch => {
+    const btn = document.createElement('button');
+    btn.className = 'cbtn';
+    btn.textContent = ch.text;
+    btn.onclick = () => {
+      if (ch.stat) applyStat(ch.stat);
+      if (ch.toast) toast(ch.toast);
+      box.style.display = 'none';
+      document.getElementById('vnBtn').style.display = 'inline';
+      VN.idx++;
+      showLine();
+    };
+    box.appendChild(btn);
+  });
+}
+
+function finishScene() {
+  if (VN.isWeekMain && G.week < WEEKS.length && weekStoryComplete(G.week - 1)) {
+    G.week++;
+    G._weekScenePlayed = G.week - 1;
+    toast(`Week ${G.week} unlocked.`);
+  }
+  updateHUD();
+  if (VN.cb) VN.cb();
+  else showScreen('weekMap');
+}
+
+function weekStoryComplete(weekIndex) {
+  const w = WEEKS[weekIndex];
+  if (!w || !w.opts) return false;
+  const storyKeys = w.opts.filter(opt => opt.key).map(opt => opt.key);
+  return storyKeys.length > 0 && storyKeys.every(key => G.done.includes(key));
+}
+
+// =============================================================
+// SPRITES
+// =============================================================
+const SPR = { zara: sprZara, ammi: sprAmmi, arham: sprArham, crypto: sprCrypto, gym: sprGym, doctor: sprDoc, canada: sprCanada, maddy: sprMaddy, curls: sprCurls, aunty: sprAunty, topper: sprTopper };
+
+function sprZara(dim) {
+  return `<svg width="110" height="210" viewBox="0 0 110 210" xmlns="http://www.w3.org/2000/svg" opacity="${dim?.5:1}">
+<ellipse cx="55" cy="180" rx="50" ry="42" fill="#3A7A55"/>
+<path d="M20 133 Q7 120 11 101 Q30 115 44 128Z" fill="#C9A84C" opacity=".9"/>
+<path d="M20 133 Q15 150 29 160 Q34 142 44 128Z" fill="#C9A84C" opacity=".7"/>
+<path d="M70 137 Q79 148 77 160 Q74 168 67 166" stroke="#C9A84C" stroke-width="2.2" fill="none"/>
+<circle cx="67" cy="166" r="4.5" fill="#C9A84C"/>
+<ellipse cx="55" cy="111" rx="13" ry="15" fill="#D4956A"/>
+<ellipse cx="55" cy="77" rx="29" ry="33" fill="#D4956A"/>
+<path d="M26 75 Q27 47 55 44 Q83 47 84 75 Q78 57 55 55 Q32 57 26 75Z" fill="#1A0A05"/>
+<circle cx="55" cy="42" r="7" fill="#1A0A05"/>
+<circle cx="55" cy="63" r="2.3" fill="#C9A84C"/>
+<rect x="40" y="71" width="13" height="9" rx="3" fill="none" stroke="#C9A84C" stroke-width="1.4"/>
+<rect x="57" y="71" width="13" height="9" rx="3" fill="none" stroke="#C9A84C" stroke-width="1.4"/>
+<line x1="53" y1="75" x2="57" y2="75" stroke="#C9A84C" stroke-width="1.2"/>
+<ellipse cx="46" cy="74" rx="5.5" ry="4" fill="#fff"/>
+<ellipse cx="63" cy="74" rx="5.5" ry="4" fill="#fff"/>
+<circle cx="47" cy="74.5" r="3" fill="#3D1C02"/><circle cx="64" cy="74.5" r="3" fill="#3D1C02"/>
+<path d="M40 67 Q46 65 52 67" stroke="#1A0A05" stroke-width="1.6" fill="none"/>
+<path d="M58 67 Q64 65 70 67" stroke="#1A0A05" stroke-width="1.6" fill="none"/>
+<path d="M48 90 Q55 95 62 90" stroke="#A0503A" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+<circle cx="26" cy="84" r="4" fill="#C9A84C"/><circle cx="84" cy="84" r="4" fill="#C9A84C"/>
+<rect x="82" y="140" width="17" height="19" rx="3" fill="#fff" stroke="#C9A84C" stroke-width="1.2"/>
+<rect x="84" y="137" width="13" height="6" rx="2" fill="#3A2010"/>
+<text x="84" y="153" font-size="7" fill="#3A2010" font-family="sans-serif" font-weight="bold">Nescafé</text>
+</svg>`;
+}
+
+function sprAmmi(dim) {
+  return `<svg width="105" height="200" viewBox="0 0 105 200" xmlns="http://www.w3.org/2000/svg" opacity="${dim?.5:1}">
+<ellipse cx="52" cy="172" rx="46" ry="40" fill="#8B3A5A"/>
+<path d="M14 130 Q3 116 8 100 Q26 114 39 126Z" fill="#C9A84C" opacity=".9"/>
+<ellipse cx="52" cy="108" rx="13" ry="15" fill="#C4875A"/>
+<ellipse cx="52" cy="75" rx="29" ry="33" fill="#C4875A"/>
+<path d="M23 73 Q24 45 52 42 Q80 45 81 73 Q75 55 52 53 Q29 55 23 73Z" fill="#1A0505"/>
+<path d="M28 73 Q26 85 24 95" stroke="#1A0505" stroke-width="5" fill="none"/>
+<ellipse cx="40" cy="74" rx="6" ry="4.5" fill="#fff"/>
+<ellipse cx="64" cy="74" rx="6" ry="4.5" fill="#fff"/>
+<circle cx="41" cy="75" r="3" fill="#3D1505"/><circle cx="65" cy="75" r="3" fill="#3D1505"/>
+<path d="M34 67 Q40 65 46 67" stroke="#1A0505" stroke-width="1.7" fill="none"/>
+<path d="M58 67 Q64 65 70 67" stroke="#1A0505" stroke-width="1.7" fill="none"/>
+<path d="M45 89 Q52 93 59 89" stroke="#903A30" stroke-width="2" fill="none" stroke-linecap="round"/>
+<rect x="72" y="122" width="10" height="17" rx="3" fill="#1A1A1A"/>
+<circle cx="23" cy="83" r="5" fill="#C9A84C"/><circle cx="81" cy="83" r="5" fill="#C9A84C"/>
+</svg>`;
+}
+
+function sprArham(dim) {
+  return `<svg width="110" height="212" viewBox="0 0 110 212" xmlns="http://www.w3.org/2000/svg" opacity="${dim?.5:1}">
+<ellipse cx="55" cy="183" rx="47" ry="42" fill="#2C3E50"/>
+<ellipse cx="55" cy="173" rx="43" ry="37" fill="#1A252F"/>
+<rect x="40" y="145" width="30" height="40" rx="4" fill="#2C3E50"/>
+<rect x="79" y="150" width="17" height="20" rx="3" fill="#fff" stroke="#C9A84C" stroke-width="1.2"/>
+<rect x="81" y="147" width="13" height="6" rx="2" fill="#3A2010"/>
+<text x="81" y="164" font-size="6.5" fill="#3A2010" font-family="sans-serif">Nescafé</text>
+<ellipse cx="55" cy="112" rx="13" ry="15" fill="#C4956A"/>
+<ellipse cx="55" cy="78" rx="29" ry="33" fill="#C4956A"/>
+<path d="M26 76 Q27 48 55 46 Q83 48 84 76 Q78 58 55 56 Q32 58 26 76Z" fill="#1A0A05"/>
+<ellipse cx="42" cy="76" rx="6" ry="4.5" fill="#fff"/>
+<ellipse cx="68" cy="76" rx="6" ry="4.5" fill="#fff"/>
+<circle cx="43" cy="76.5" r="3.5" fill="#2C1A0A"/><circle cx="69" cy="76.5" r="3.5" fill="#2C1A0A"/>
+<circle cx="44" cy="75.5" r="1" fill="#fff"/><circle cx="70" cy="75.5" r="1" fill="#fff"/>
+<path d="M36 69 Q42 67 48 69" stroke="#1A0A05" stroke-width="1.7" fill="none"/>
+<path d="M62 69 Q68 67 74 69" stroke="#1A0A05" stroke-width="1.7" fill="none"/>
+<path d="M48 93 Q55 98 62 93" stroke="#8B5E3C" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M55 94 Q62 97 65 93" stroke="#8B5E3C" stroke-width="1.3" fill="none"/>
+<ellipse cx="26" cy="87" r="4" fill="#C4956A"/><ellipse cx="84" cy="87" r="4" fill="#C4956A"/>
+</svg>`;
+}
+
+function sprCrypto(dim) {
+  return `<svg width="110" height="205" viewBox="0 0 110 205" xmlns="http://www.w3.org/2000/svg" opacity="${dim?.5:1}">
+<ellipse cx="55" cy="178" rx="47" ry="41" fill="#1A3A5C"/>
+<ellipse cx="55" cy="168" rx="43" ry="36" fill="#0F2A4C"/>
+<rect x="40" y="148" width="30" height="28" rx="4" fill="#2A5A8C"/>
+<text x="42" y="162" font-size="8" fill="#F0D080" font-family="monospace">₿ ROI</text>
+<text x="42" y="172" font-size="7" fill="#A0D0FF" font-family="monospace">HODL</text>
+<ellipse cx="55" cy="112" rx="12" ry="15" fill="#D4A574"/>
+<ellipse cx="55" cy="78" rx="29" ry="33" fill="#D4A574"/>
+<path d="M26 76 Q27 48 55 46 Q83 48 84 76 Q78 58 55 56 Q32 58 26 76Z" fill="#2A1A0A"/>
+<rect x="36" y="72" width="15" height="9" rx="4" fill="#111" stroke="#C9A84C" stroke-width="1"/>
+<rect x="57" y="72" width="15" height="9" rx="4" fill="#111" stroke="#C9A84C" stroke-width="1"/>
+<line x1="51" y1="76" x2="57" y2="76" stroke="#C9A84C" stroke-width="1.2"/>
+<path d="M48 91 Q55 95 62 91" stroke="#8B5E3C" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M34 69 Q40 67 46 69" stroke="#2A1A0A" stroke-width="1.7" fill="none"/>
+<path d="M64 69 Q70 67 76 69" stroke="#2A1A0A" stroke-width="1.7" fill="none"/>
+</svg>`;
+}
+
+function sprGym(dim) {
+  return `<svg width="115" height="215" viewBox="0 0 115 215" xmlns="http://www.w3.org/2000/svg" opacity="${dim?.5:1}">
+<ellipse cx="57" cy="183" rx="52" ry="44" fill="#1A2A1A"/>
+<path d="M20 147 L16 181 Q57 198 98 181 L94 147 Q79 141 57 144 Q35 141 20 147Z" fill="#2A3A2A"/>
+<text x="35" y="169" font-size="9" fill="#C9A84C" font-family="sans-serif" font-weight="bold">ΣIGMA</text>
+<rect x="88" y="152" width="19" height="33" rx="7" fill="#C9A84C" opacity=".9"/>
+<rect x="91" y="147" width="13" height="9" rx="3" fill="#A0803A"/>
+<text x="91" y="153" font-size="5.5" fill="#fff" font-family="sans-serif">protein</text>
+<ellipse cx="57" cy="113" rx="15" ry="17" fill="#C47A50"/>
+<ellipse cx="57" cy="79" rx="31" ry="34" fill="#C47A50"/>
+<path d="M26 75 Q27 46 57 44 Q87 46 88 75 Q82 57 57 55 Q32 57 26 75Z" fill="#2A1A0A"/>
+<rect x="25" y="43" width="64" height="19" rx="10" fill="#1A0A05"/>
+<ellipse cx="43" cy="75" rx="7" ry="5" fill="#fff"/>
+<ellipse cx="71" cy="75" rx="7" ry="5" fill="#fff"/>
+<circle cx="44" cy="76" r="4" fill="#2A1505"/><circle cx="72" cy="76" r="4" fill="#2A1505"/>
+<path d="M34 68 Q41 66 48 68" stroke="#1A0A05" stroke-width="2" fill="none"/>
+<path d="M66 68 Q73 66 80 68" stroke="#1A0A05" stroke-width="2" fill="none"/>
+<path d="M50 93 Q57 99 64 93" stroke="#8B4020" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+</svg>`;
+}
+
+function sprDoc(dim) {
+  return `<svg width="110" height="210" viewBox="0 0 110 210" xmlns="http://www.w3.org/2000/svg" opacity="${dim?.5:1}">
+<ellipse cx="55" cy="181" rx="49" ry="41" fill="#f5f5f5"/>
+<path d="M16 143 L12 185 Q55 200 98 185 L94 143 Q78 137 55 140 Q32 137 16 143Z" fill="#f8f8f8" stroke="#ddd" stroke-width="1"/>
+<text x="34" y="165" font-size="7.5" fill="#1A5C8C" font-family="sans-serif">DR. KHALID</text>
+<path d="M32 143 Q27 155 32 170 Q37 179 47 177" stroke="#C9A84C" stroke-width="2.3" fill="none"/>
+<circle cx="47" cy="177" r="5" fill="#C9A84C"/>
+<rect x="79" y="68" width="10" height="17" rx="3" fill="#1A1A1A"/>
+<ellipse cx="55" cy="111" rx="13" ry="15" fill="#C9956A"/>
+<ellipse cx="55" cy="78" rx="29" ry="33" fill="#C9956A"/>
+<path d="M26 76 Q27 49 55 46 Q83 49 84 76 Q78 58 55 56 Q32 58 26 76Z" fill="#1A0805"/>
+<ellipse cx="41" cy="75" rx="6" ry="4.5" fill="#fff"/>
+<ellipse cx="69" cy="75" rx="6" ry="4.5" fill="#fff"/>
+<circle cx="42" cy="76" r="3" fill="#3D2C02"/><circle cx="70" cy="76" r="3" fill="#3D2C02"/>
+<path d="M34 68 Q40 66 46 68" stroke="#1A0805" stroke-width="1.7" fill="none"/>
+<path d="M64 68 Q70 66 76 68" stroke="#1A0805" stroke-width="1.7" fill="none"/>
+<path d="M48 92 Q55 96 62 92" stroke="#8B5E3C" stroke-width="2" fill="none" stroke-linecap="round"/>
+</svg>`;
+}
+
+function sprCanada(dim) {
+  return `<svg width="110" height="210" viewBox="0 0 110 210" xmlns="http://www.w3.org/2000/svg" opacity="${dim?.5:1}">
+<ellipse cx="55" cy="181" rx="48" ry="41" fill="#CC2A2A"/>
+<path d="M17 143 L15 183 Q55 199 95 183 L93 143 Q77 137 55 140 Q33 137 17 143Z" fill="#E8E8E8"/>
+<text x="44" y="165" font-size="14" fill="#CC2A2A">🍁</text>
+<path d="M35 143 Q55 137 75 143 Q67 151 55 148 Q43 151 35 143Z" fill="#CC2A2A"/>
+<ellipse cx="55" cy="111" rx="13" ry="15" fill="#D4B594"/>
+<ellipse cx="55" cy="78" rx="29" ry="33" fill="#D4B594"/>
+<path d="M26 76 Q27 49 55 46 Q83 49 84 76 Q78 58 55 56 Q32 58 26 76Z" fill="#3A2A1A"/>
+<ellipse cx="41" cy="75" rx="6" ry="4.5" fill="#fff"/>
+<ellipse cx="69" cy="75" rx="6" ry="4.5" fill="#fff"/>
+<circle cx="42" cy="76" r="3.5" fill="#2C1A0A"/><circle cx="70" cy="76" r="3.5" fill="#2C1A0A"/>
+<path d="M34 69 Q41 67 48 69" stroke="#3A2A1A" stroke-width="1.7" fill="none"/>
+<path d="M62 69 Q69 67 76 69" stroke="#3A2A1A" stroke-width="1.7" fill="none"/>
+<path d="M48 92 Q55 97 62 92" stroke="#8B5E3C" stroke-width="2" fill="none" stroke-linecap="round"/>
+</svg>`;
+}
+
+function sprMaddy(dim) {
+  return `<svg width="118" height="218" viewBox="0 0 118 218" xmlns="http://www.w3.org/2000/svg" opacity="${dim?.5:1}">
+<ellipse cx="59" cy="186" rx="51" ry="43" fill="#1A1A2E"/>
+<path d="M19 147 L15 188 Q59 205 103 188 L99 147 Q83 140 59 143 Q35 140 19 147Z" fill="#1A1A2E"/>
+<circle cx="59" cy="168" r="10" fill="#5865F2" opacity=".75"/>
+<text x="54" y="173" font-size="11" fill="#fff" font-family="sans-serif">🎮</text>
+<rect x="16" y="152" width="11" height="8" rx="3" fill="#C9A84C" stroke="#A08030" stroke-width="1"/>
+<ellipse cx="59" cy="116" rx="13" ry="16" fill="#C8906A"/>
+<ellipse cx="59" cy="81" rx="30" ry="34" fill="#C8906A"/>
+<!-- curly hair signature -->
+<ellipse cx="59" cy="70" rx="37" ry="35" fill="#1A0A02" opacity=".97"/>
+<circle cx="33" cy="67" r="10" fill="#1A0A02"/>
+<circle cx="85" cy="67" r="10" fill="#1A0A02"/>
+<circle cx="45" cy="50" r="9" fill="#1A0A02"/>
+<circle cx="73" cy="50" r="9" fill="#1A0A02"/>
+<circle cx="59" cy="44" r="10" fill="#1A0A02"/>
+<circle cx="33" cy="85" r="7" fill="#1A0A02"/>
+<circle cx="85" cy="85" r="7" fill="#1A0A02"/>
+<!-- face -->
+<ellipse cx="59" cy="82" rx="27" ry="31" fill="#C8906A"/>
+<ellipse cx="44" cy="77" rx="6.5" ry="4.8" fill="#fff"/>
+<ellipse cx="74" cy="77" rx="6.5" ry="4.8" fill="#fff"/>
+<circle cx="45" cy="77.5" r="3.8" fill="#3A2005"/><circle cx="75" cy="77.5" r="3.8" fill="#3A2005"/>
+<circle cx="46" cy="76.5" r="1.1" fill="#fff"/><circle cx="76" cy="76.5" r="1.1" fill="#fff"/>
+<path d="M37 70 Q44 68 51 70" stroke="#1A0A02" stroke-width="2" fill="none"/>
+<path d="M67 70 Q74 68 81 70" stroke="#1A0A02" stroke-width="2" fill="none"/>
+<path d="M50 95 Q59 102 68 95" stroke="#8B4020" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+<path d="M50 95 Q59 98 68 95" stroke="#C07050" stroke-width="1.4" fill="none"/>
+<circle cx="28" cy="90" r="4" fill="#C8906A"/><circle cx="90" cy="90" r="4" fill="#C8906A"/>
+</svg>`;
+}
+
+function sprCurls(dim) {
+  return `<svg width="110" height="213" viewBox="0 0 110 213" xmlns="http://www.w3.org/2000/svg" opacity="${dim?.5:1}">
+<ellipse cx="55" cy="181" rx="47" ry="42" fill="#3A4A5A"/>
+<path d="M16 143 L13 183 Q55 198 97 183 L94 143 Q78 137 55 140 Q32 137 16 143Z" fill="#4A5A6A"/>
+<text x="18" y="160" font-size="6.2" fill="#9ED4B4" font-family="sans-serif" font-weight="bold">♀ i respect women btw</text>
+<text x="22" y="170" font-size="5.8" fill="#7BAF94" font-family="sans-serif">(please notice)</text>
+<rect x="76" y="147" width="13" height="21" rx="4" fill="#1A1A2E" stroke="#5865F2" stroke-width="1.3"/>
+<text x="79" y="161" font-size="8" fill="#5865F2">😔</text>
+<ellipse cx="55" cy="111" rx="13" ry="15" fill="#D4A574"/>
+<ellipse cx="55" cy="78" rx="29" ry="34" fill="#D4A574"/>
+<!-- big curly hair -->
+<ellipse cx="55" cy="67" rx="38" ry="36" fill="#3D2010" opacity=".97"/>
+<circle cx="28" cy="64" r="12" fill="#3D2010"/>
+<circle cx="82" cy="64" r="12" fill="#3D2010"/>
+<circle cx="42" cy="47" r="10" fill="#3D2010"/>
+<circle cx="68" cy="47" r="10" fill="#3D2010"/>
+<circle cx="55" cy="41" r="11" fill="#3D2010"/>
+<circle cx="28" cy="83" r="8" fill="#3D2010"/>
+<circle cx="82" cy="83" r="8" fill="#3D2010"/>
+<!-- face -->
+<ellipse cx="55" cy="78" rx="24" ry="29" fill="#D4A574"/>
+<ellipse cx="41" cy="75" rx="6" ry="4.5" fill="#fff"/>
+<ellipse cx="69" cy="75" rx="6" ry="4.5" fill="#fff"/>
+<circle cx="42" cy="76" r="3" fill="#3D2A0A"/><circle cx="70" cy="76" r="3" fill="#3D2A0A"/>
+<path d="M35 69 Q41 66 47 69" stroke="#2A1A0A" stroke-width="1.7" fill="none"/>
+<path d="M63 69 Q69 66 75 69" stroke="#2A1A0A" stroke-width="1.7" fill="none"/>
+<path d="M47 91 Q55 95 63 91" stroke="#8B5E3C" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+<path d="M42 101 Q55 108 68 101" stroke="#2A1205" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".4"/>
+</svg>`;
+}
+
+function sprAunty(dim) {
+  return `<svg width="105" height="200" viewBox="0 0 105 200" xmlns="http://www.w3.org/2000/svg" opacity="${dim?.5:1}">
+<ellipse cx="52" cy="172" rx="46" ry="40" fill="#6B3A6B"/>
+<path d="M10 140 L8 177 Q52 193 96 177 L94 140 Q77 133 52 137 Q27 133 10 140Z" fill="#8B4A8B"/>
+<rect x="84" y="151" width="11" height="19" rx="3" fill="#1A1A1A"/>
+<path d="M12 97 Q8 126 14 150" stroke="#C9A84C" stroke-width="5.5" fill="none" opacity=".8"/>
+<ellipse cx="52" cy="108" rx="13" ry="16" fill="#C07850"/>
+<ellipse cx="52" cy="76" rx="30" ry="33" fill="#C07850"/>
+<path d="M22 74 Q23 46 52 43 Q81 46 82 74 Q76 56 52 54 Q28 56 22 74Z" fill="#1A0505"/>
+<path d="M25 72 Q27 58 52 56" stroke="#888" stroke-width="3.5" fill="none" opacity=".6"/>
+<ellipse cx="40" cy="76" rx="6.5" ry="5" fill="#fff"/>
+<ellipse cx="64" cy="76" rx="6.5" ry="5" fill="#fff"/>
+<circle cx="41" cy="77" r="3.5" fill="#3D1505"/><circle cx="65" cy="77" r="3.5" fill="#3D1505"/>
+<path d="M33 69 Q39 67 45 69" stroke="#1A0505" stroke-width="2" fill="none"/>
+<path d="M59 69 Q65 67 71 69" stroke="#1A0505" stroke-width="2" fill="none"/>
+<path d="M45 92 Q52 97 59 92" stroke="#903A30" stroke-width="2.3" fill="none" stroke-linecap="round"/>
+<circle cx="22" cy="86" r="6" fill="#C9A84C"/><circle cx="82" cy="86" r="6" fill="#C9A84C"/>
+</svg>`;
+}
+
+function sprTopper(dim) {
+  return `<svg width="110" height="210" viewBox="0 0 110 210" xmlns="http://www.w3.org/2000/svg" opacity="${dim?.5:1}">
+<ellipse cx="55" cy="180" rx="48" ry="42" fill="#2A1A3A"/>
+<path d="M17 143 L14 183 Q55 198 96 183 L93 143 Q78 137 55 140 Q32 137 17 143Z" fill="#3A2A4A"/>
+<circle cx="80" cy="153" r="12" fill="#C9A84C"/>
+<text x="75" y="158" font-size="10" fill="#1B3A2D" font-family="sans-serif" font-weight="bold">#1</text>
+<rect x="13" y="145" width="17" height="27" rx="2" fill="#5A3A8A"/>
+<rect x="15" y="141" width="13" height="27" rx="2" fill="#7A5AAA"/>
+<ellipse cx="55" cy="112" rx="13" ry="15" fill="#D4956A"/>
+<ellipse cx="55" cy="78" rx="29" ry="33" fill="#D4956A"/>
+<path d="M26 76 Q27 49 55 46 Q83 49 84 76 Q78 58 55 56 Q32 58 26 76Z" fill="#1A0A05"/>
+<path d="M27 70 Q31 53 55 51 Q76 53 83 66" stroke="#3D2010" stroke-width="3.5" fill="none"/>
+<!-- glasses smug -->
+<rect x="37" y="72" width="14" height="10" rx="3" fill="none" stroke="#C9A84C" stroke-width="1.7"/>
+<rect x="55" y="72" width="14" height="10" rx="3" fill="none" stroke="#C9A84C" stroke-width="1.7"/>
+<line x1="51" y1="77" x2="55" y2="77" stroke="#C9A84C" stroke-width="1.3"/>
+<ellipse cx="44" cy="76" rx="5.5" ry="4" fill="#fff"/>
+<ellipse cx="62" cy="76" rx="5.5" ry="4" fill="#fff"/>
+<circle cx="45" cy="76.5" r="2.8" fill="#3D1505"/><circle cx="63" cy="76.5" r="2.8" fill="#3D1505"/>
+<path d="M34 69 Q40 67 48 69" stroke="#1A0A05" stroke-width="1.7" fill="none"/>
+<path d="M60 69 Q66 67 74 69" stroke="#1A0A05" stroke-width="1.7" fill="none"/>
+<!-- slight smug smirk -->
+<path d="M48 92 Q55 97 62 92" stroke="#8B5E3C" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M55 93 Q61 95 63 92" stroke="#8B5E3C" stroke-width="1.2" fill="none"/>
+</svg>`;
+}
+
+// =============================================================
+// SCENES
+// =============================================================
+function done(key) {
+  if (G.done.includes(key)) { toast('Already been through this one.'); return true; }
+  G.done.push(key); return false;
+}
+
+function playRoute(key, weekIndex) {
+  const r = ROUTES[key];
+  if (!r) return;
+  const sceneNo = weekIndex + 1;
+  const doneKey = `${key}-${sceneNo}`;
+  if (done(doneKey)) return;
+  const raw = r.scenes[weekIndex] || r.scenes[r.scenes.length - 1];
+  const speakerName = r.name === 'Hamza' ? 'Hamza' :
+    r.name === 'Dr. Khalid' ? 'Dr. Khalid' :
+    r.name === 'Farhan' ? 'Farhan' :
+    r.name === 'Rehman' ? 'Rehman' :
+    r.name === 'Imran' ? 'Imran' :
+    r.name === 'Omer' ? 'Omer' : r.name;
+  const lines = [
+    {speaker:'', text:`*${r.name} Route Event ${sceneNo}/7: ${r.titles[weekIndex]}*`, stat:{energy:-2}},
+    ...raw.map((text, i) => {
+      const parts = text.match(/^([^:]+):\s*(.*)$/);
+      if (parts) return {speaker:parts[1], text:parts[2]};
+      return {speaker: i % 2 ? speakerName : '', text};
+    }),
+    ...(ROUTE_FOLLOWUPS[key]?.[weekIndex] || []).map(text => {
+      const parts = text.match(/^([^:]+):\s*(.*)$/);
+      if (parts) return {speaker:parts[1], text:parts[2]};
+      return {speaker:'', text};
+    }),
+    {speaker:'Zara', text:'What does Zara do with this?', choices:[
+      {text:'Keep observing. Patterns matter more than speeches.', stat:{independence:6,compat:{[r.compat]:6}}, toast:'Noted. Quietly, which is how useful notes happen.'},
+      {text:'Call out the weird part, calmly.', stat:{independence:10,gossip:4,compat:{[r.compat]:2}}, toast:'A room can survive one honest sentence. Usually.'},
+      {text:'Let the moment pass and save energy.', stat:{energy:8,compat:{[r.compat]:3}}, toast:'Strategic silence. Not surrender.'},
+    ]},
+  ];
+  if (key === 'arham') G.arhamMoments++;
+  playScene(lines, r.bg, [{id:'zara'},{id:r.sprite,flip:true}], ()=>showScreen('weekMap'), true);
+}
+
+function playCrypto() {
+  if (done('crypto')) return;
+  playScene([
+    {speaker:'Ammi', text:'Beta, Farhan is here. MIT. Crypto. Apparently that is a job now.', stat:{family:5}},
+    {speaker:'Ammi', text:'Drink your Nescafé before you come in. You look too honest without it.'},
+    {speaker:'Farhan', text:'Assalamualaikum. I see marriage as a long-term asset. Ideally low volatility, high upside.', stat:{compat:{crypto:-15}}, effect:'gossip'},
+    {speaker:'Zara', text:'That is the coldest thing anyone has said in this room, and my aunt is here.'},
+    {speaker:"Farhan's Mother", text:'Beta Zara, how many rotis can you make in one day? Just approximate.', stat:{energy:-15, compat:{crypto:-20}}},
+    {speaker:'Zara', text:'I usually do not quantify myself in bread units.', stat:{independence:10}},
+    {speaker:'Farhan', text:'No problem. Skills can be acquired. I believe in upskilling a household.', stat:{compat:{crypto:-20}}},
+    {speaker:'Zara', text:'How do I respond?', choices:[
+      {text:'"What is the current market rate for one roti?"', stat:{independence:10,gossip:10}, toast:'Aunty Shabnam has paused chewing.'},
+      {text:'"I need coffee before this becomes a TED Talk."', stat:{energy:5,family:-10}, toast:'Ammi is typing. Aggressively.'},
+      {text:'"My domestic sector is currently closed to investors."', stat:{independence:15,gossip:15}, toast:'Nobody laughs. Which makes it better.'},
+    ]},
+    {speaker:'Arham', text:'(quietly) He said "upside" about a wife. Are we filing a complaint or just leaving?', stat:{compat:{arham:20}}, effect:'arham'},
+    {speaker:'Zara', text:'(internal) Unfortunately, that was funny. I will be taking no questions.', stat:{compat:{arham:15}}},
+  ], 'drawing_room', [{id:'zara'},{id:'crypto',flip:true}],
+  ()=>{ toast('Week 1: survived.\nBut at what cost.'); showScreen('weekMap'); }, true);
+}
+
+function playEscape() {
+  if (done('escape')) return;
+  playScene([
+    {speaker:'Zara', text:'I have studying. Neuroanatomy. The brain has requested my presence.', stat:{independence:10,energy:10}},
+    {speaker:'Ammi', text:'Beta it\'s Saturday.'},
+    {speaker:'Zara', text:'Exactly. A traditional day for academic suffering.', stat:{independence:5}},
+    {speaker:'Ammi', text:'Aunty Shabnam\'s son is educated also. Pharmacist. Should I give him your number?', stat:{gossip:15,energy:-10}},
+    {speaker:'Arham (text)', text:'heads up. my khala told your ammi you are "available for the right family." congratulations on being inventory.', stat:{compat:{arham:15}}, effect:'arham'},
+    {speaker:'Zara', text:'What is my strategy?', choices:[
+      {text:'"I have night shifts." (false, but elegant)', stat:{independence:15,family:-5}, toast:'You do not have night shifts. You do have range.'},
+      {text:'Just attend. Get it over with.', stat:{family:10,energy:-20}, toast:'The crypto meeting is now unlocked.'},
+      {text:'Ask Arham for a distraction.', stat:{compat:{arham:20}}, toast:'He replies like he has been waiting for this assignment.'},
+    ]},
+    {speaker:'Arham (text)', text:'i can knock over tea near the aunties. clean, deniable, four minutes minimum.', stat:{compat:{arham:15}}},
+    {speaker:'Zara', text:'(internal) Disturbingly competent. Noted.', stat:{compat:{arham:10}}},
+  ], 'drawing_room', [{id:'zara'},{id:'ammi',flip:true}],
+  ()=>showScreen('weekMap'), true);
+}
+
+function playGym() {
+  if (done('gym')) return;
+  playScene([
+    {speaker:'Ammi', text:'Beta, Rehman is very disciplined. Gym every day. Very focused.', stat:{energy:-5}},
+    {speaker:'Zara', text:'He brought a shaker bottle to a rishta. I respect the commitment to being unbearable.', stat:{energy:-8}},
+    {speaker:'Rehman', text:'Wasalam. I track everything. Sleep, macros, mood, growth. Marriage should be the same.', stat:{compat:{gym:-10}}},
+    {speaker:'Zara', text:'Romance, but with a spreadsheet.'},
+    {speaker:'Rehman', text:'Exactly. You need the right inputs for optimal output.', stat:{compat:{gym:-15},energy:-10}},
+    {speaker:'Zara', text:'And what are my "inputs"?', stat:{independence:5}},
+    {speaker:'Rehman', text:'Discipline, genetics, focus. You have a solid base. Obviously some areas can improve.', stat:{compat:{gym:-20},energy:-15}},
+    {speaker:'', text:'*He opens his front camera mid-sentence. Not even discreetly. The man has never known shame.*', stat:{energy:-10}},
+    {speaker:'Zara', text:'How do you respond?', choices:[
+      {text:'"Please do not audit my bone structure."', stat:{independence:15,gossip:10}, toast:'He respects this as "direct feedback." Tragic.'},
+      {text:'"What\'s your split?" (ironically)', stat:{compat:{gym:5}}, toast:'He now thinks you are intellectually compatible.'},
+      {text:'Open your own camera. Match the energy.', stat:{independence:20,gossip:20}, toast:'The room becomes very quiet. Excellent.'},
+    ]},
+    {speaker:'', text:'*Later he texts, "she humbled me." This is the first accurate thing he has said all evening.*', stat:{compat:{gym:5}}},
+  ], 'gym', [{id:'zara'},{id:'gym',flip:true}],
+  ()=>showScreen('weekMap'), true);
+}
+
+function playTopper() {
+  if (done('topper')) return;
+  playScene([
+    {speaker:'', text:'*Hospital study session. Someone new joins the group. You look up.*'},
+    {speaker:'', text:'*It is him. Hamza. The one who got 94% in First Year when you got 93.8%. The 0.2% that has lived rent-free in your head since results day.*', stat:{energy:-5}},
+    {speaker:'Hamza', text:'Oh. Zara. You\'re in this group. I thought you studied alone.', stat:{compat:{topper:-5}}},
+    {speaker:'Zara', text:'I do. This is... an exception.', stat:{independence:5}},
+    {speaker:'Hamza', text:'(looks at her notes) Still color-coded. Brave use of time after losing by 0.2%.', stat:{compat:{topper:-10},energy:-10}},
+    {speaker:'Zara', text:'(internal) The Nescafé is staying in my hand. For legal reasons.'},
+    {speaker:'Hamza', text:'For what it is worth, your annotations were better for clinical recall.', stat:{compat:{topper:10}}},
+    {speaker:'Zara', text:'Are you... complimenting me?'},
+    {speaker:'Hamza', text:'I am being accurate. There is a difference.', stat:{compat:{topper:8}}},
+    {speaker:'Zara', text:'How do you respond?', choices:[
+      {text:'"Your fast notes missed three pharmacology distinctions in the last paper."', stat:{independence:15,compat:{topper:15}}, toast:'He checks. You were right. He adds them without saying anything.'},
+      {text:'"We should compare notes. Strictly academic. Obviously."', stat:{compat:{topper:20}}, toast:'Absolutely nobody believes you. Including you.'},
+      {text:'"I do not need your evaluation of my methods."', stat:{independence:20,compat:{topper:-8}}, toast:'He nods. Does not argue. Studies beside you anyway.'},
+    ]},
+    {speaker:'', text:'*He comes back the next week. And the week after. He brings two Nescafés — makes yours correctly without asking. You tell yourself it means nothing.*', stat:{compat:{topper:15}}},
+    {speaker:'Ammi (notification)', text:'Zara beta who is Hamza? Your baji said "study friend" in a suspicious tone.', stat:{gossip:15}, effect:'gossip'},
+    {speaker:'Zara', text:'(internal) No. Absolutely not. This is a study arrangement. That is all.', stat:{energy:-5}},
+  ], 'hospital', [{id:'zara'},{id:'topper',flip:true}],
+  ()=>{ toast('Your ammi has detected a person of interest.\nThe aunties are investigating.'); showScreen('weekMap'); }, true);
+}
+
+function playDoctor() {
+  if (done('doctor')) return;
+  playScene([
+    {speaker:'Ammi', text:'PERFECT boy, beta. Doctor. MBBS plus MD. Mother very involved.', stat:{energy:-5}},
+    {speaker:'', text:'*His mother is also present. At the rishta. Sitting directly next to him. She nods in real time.*', stat:{energy:-10}},
+    {speaker:'Dr. Khalid', text:'I studied at... one second, Ammi remembers dates better.'},
+    {speaker:"Dr. Khalid's Mother", text:'Aga Khan. Top of class. Very responsible. Still eats home-cooked only. Very good habits.', stat:{compat:{mama:-15}}},
+    {speaker:'Zara', text:'So — Dr. Khalid — what do you like to do outside work?', stat:{independence:5}},
+    {speaker:'Dr. Khalid', text:'I — um —'},
+    {speaker:"Dr. Khalid's Mother", text:'He likes reading. Namaaz five times. Gym on Tuesdays. We go to Murree every summer.', stat:{compat:{mama:-20}}},
+    {speaker:'Zara', text:'Dr. Khalid. Without consulting the board of directors. What do you like?'},
+    {speaker:'Dr. Khalid', text:'(long pause) ...Ammi, cricket or football?', stat:{compat:{mama:-25},energy:-10}},
+    {speaker:"Dr. Khalid's Mother", text:'Cricket. We do not watch football.'},
+    {speaker:'Zara', text:'How do I respond?', choices:[
+      {text:'"Dr. Khalid — if you could go anywhere alone, where would you go?"', stat:{independence:10,compat:{mama:5}}, toast:'He opens his mouth. His mother answers.'},
+      {text:'"Aunty, is there a version where he speaks?"', stat:{independence:20,family:-15,gossip:15}, toast:'Ammi has entered emergency diplomacy mode.'},
+      {text:'Eat the samosa quietly. Survival mode.', stat:{energy:5,family:5}, toast:'Sometimes surviving IS the strategy.'},
+    ]},
+    {speaker:'', text:'*Later: he messages privately. "I actually love horror films. Please do not tell my ammi." You feel something like sadness.*', stat:{compat:{mama:10}}},
+  ], 'drawing_room', [{id:'zara'},{id:'doctor',flip:true},{id:'aunty',scale:.72}],
+  ()=>showScreen('weekMap'), true);
+}
+
+function playArhamCoffee() {
+  if (done('arhamcoffee')) return;
+  playScene([
+    {speaker:'', text:'*Family event. Loud. Three aunties have asked about your "plans." You are on your third Nescafé and have become legally unstable.*', stat:{energy:-10}},
+    {speaker:'', text:'*Then Arham appears. He says nothing. He holds out a Nescafé. Already made. The correct ratio.*', stat:{compat:{arham:30}}, effect:'arham'},
+    {speaker:'Zara', text:'(looks at cup) You made this.'},
+    {speaker:'Arham', text:'(nods)', stat:{compat:{arham:10}}},
+    {speaker:'Zara', text:'The ratio is right.'},
+    {speaker:'Arham', text:'You make a face when it is wrong. Very subtle if the room has no eyes.', stat:{compat:{arham:20}}, effect:'arham'},
+    {speaker:'Zara', text:'...'},
+    {speaker:'Arham', text:'How many aunties so far.'},
+    {speaker:'Zara', text:'Three. Aunty Shabnam asked if I do yoga. I said I dissected a shoulder once. She withdrew.', stat:{energy:-5}},
+    {speaker:'Arham', text:'Good. Controlled use of fear.', stat:{compat:{arham:10}}},
+    {speaker:'Zara', text:'What do you say?', choices:[
+      {text:'"Thank you. For the coffee. And the rescue operations."', stat:{compat:{arham:25}}, toast:'He looks briefly surprised. Then looks away.'},
+      {text:'"Why do you always show up when it is bad?"', stat:{compat:{arham:20}}, toast:'"Would you prefer I show up when everything is fine?" he says.'},
+      {text:'"You noticed the Nescafé thing."', stat:{compat:{arham:30}}, toast:'"I notice things." He says it like it\'s nothing.'},
+    ]},
+    {speaker:'', text:'*The rest of the event passes. You do not talk much. You do not need to.*', stat:{compat:{arham:15}}},
+  ], 'wedding', [{id:'zara'},{id:'arham',flip:true}],
+  ()=>showScreen('weekMap'), true);
+}
+
+function playCanada() {
+  if (done('canada')) return;
+  playScene([
+    {speaker:'Ammi', text:'Imran is SETTLED in Canada. PR. Stable income. Healthcare! Beta, HEALTHCARE.', stat:{energy:-5}},
+    {speaker:'Imran', text:'Walaikum assalam. Before we start, what is your immigration status?', stat:{compat:{canada:-15},energy:-10}},
+    {speaker:'Zara', text:'I live here. In this country. Where we currently are.'},
+    {speaker:'Imran', text:'Right but long-term — Express Entry gives strong points for two professionals. Do you have an IELTS? MCCQE if you want Canadian licensing?', stat:{compat:{canada:-15},energy:-15}},
+    {speaker:'Zara', text:'Are you... interviewing me for immigration?'},
+    {speaker:'Imran', text:'Think of it as compatibility pre-screening. Also, Canada has universal healthcare after a waiting period, which people forget.', stat:{energy:-10}},
+    {speaker:'Zara', text:'Two hours of Canada content. How do I end this?', choices:[
+      {text:'"Do you have a personality outside immigration policy?"', stat:{independence:20,gossip:10}, toast:'He pivots to weather. A lateral move.'},
+      {text:'"Have you considered... you actually miss home?"', stat:{compat:{canada:20}}, toast:'Very long silence. He suddenly looks very young.'},
+      {text:'"I need more Nescafé for this." (excuse to leave)', stat:{energy:5,family:-5}, toast:'You get the Nescafé. You do not come back.'},
+    ]},
+    {speaker:'', text:'*He goes quiet. For a moment he looks genuinely homesick. Canada is not his dream. It is his escape. You recognise that feeling in a way you do not fully examine.*', stat:{compat:{canada:10}}},
+  ], 'drawing_room', [{id:'zara'},{id:'canada',flip:true}],
+  ()=>showScreen('weekMap'), true);
+}
+
+function playMaddy() {
+  if (done('maddy')) return;
+  playScene([
+    {speaker:'', text:'*Three weeks ago. A random socialising Discord server. Not MBBS. Not useful. Mostly people with expensive microphones and no internal editor.*', stat:{compat:{maddy:10}}},
+    {speaker:'', text:'*Someone replies to your rishta-aunty rant with: "wrong channel, but emotionally accurate."*', stat:{compat:{maddy:10}}},
+    {speaker:'Maddy (Discord)', text:'hey. i\'m Maddy. from Guangdong, moved to UCLA for CS, stayed for work. this server is terrible. you are less terrible.', stat:{compat:{maddy:15}}},
+    {speaker:'Zara', text:'(internal) Curly hair. Clean sarcasm. The confidence of someone who has muted entire rooms without guilt. Annoying.'},
+    {speaker:'', text:'*Weeks of Discord to WhatsApp. Mostly judging strangers who join calls, say one disastrous sentence, and vanish.*'},
+    {speaker:'Maddy (Discord)', text:'that guy joined VC, said "women respect blockchain discipline," then got called for dinner. i respect the exit strategy.', stat:{compat:{maddy:10}}},
+    {speaker:'Zara', text:'I hate that I remember him.'},
+    {speaker:'', text:'*Now Maddy is nearby and wants to meet IRL. Bold, considering his entire brand is curated side-eye.*'},
+    {speaker:'', text:'*He walks in. The curly hair is accurate. He finds you immediately in the room and looks briefly relieved.*', stat:{compat:{maddy:10}}},
+    {speaker:'Maddy', text:'You look exactly how I expected. That is rare. (He holds out a Nescafé 3-in-1 packet.) Duty free. I know you like this specifically.', stat:{compat:{maddy:25}}},
+    {speaker:'Zara', text:'You remembered. From that one message weeks ago.'},
+    {speaker:'Maddy', text:'You typed it in caps after someone called instant coffee "not serious." I respect a principled threat.', stat:{compat:{maddy:15}}},
+    {speaker:'Zara', text:'(internal) Attentive. Funny. Slightly too pleased with himself. Dangerous combination.'},
+    {speaker:'', text:'*Later: he answers a question your cousin directed at you before you open your mouth. He says: "I\'ve got this." You think he is just enthusiastic.*', stat:{compat:{maddy:-5}}},
+    {speaker:'', text:'*He does it again. And again. You feel briefly, confusingly smaller. You are not sure why.*', stat:{compat:{maddy:-10},independence:-5}},
+    {speaker:'Zara', text:'How do you read this?', choices:[
+      {text:'"He is attentive. I can observe without romanticising."', stat:{compat:{maddy:15},independence:-5}, toast:'A mature thought. Suspicious, but mature.'},
+      {text:'"He answered for me. Why did he answer for me?"', stat:{independence:10,compat:{maddy:-10}}, toast:'You are noticing. That matters.'},
+      {text:'"Why do I feel smaller around someone this warm?"', stat:{independence:15}, toast:'That question is the most important thing you\'ve asked yourself in weeks.'},
+    ]},
+  ], 'discord', [{id:'zara'},{id:'maddy',flip:true}],
+  ()=>showScreen('weekMap'), true);
+}
+
+function playCurls() {
+  if (done('curls')) return;
+  playScene([
+    {speaker:'', text:'*You are 13. Colony cricket. He has dramatic curly hair and one good opinion. That was enough. Standards were still loading.*'},
+    {speaker:'', text:'*He says, loudly, to the group: "I don\'t think girls should be excluded from cricket." You write about it in your diary. You think he is revolutionary.*', stat:{compat:{curls:5}}},
+    {speaker:'', text:'*Nine years later. He finds you on Instagram. He has the same curls. He has not grown.*', stat:{energy:-5}},
+    {speaker:'Omer (Curls)', text:'Zara. Wow. I just want to say upfront, I have always believed women should have careers.', stat:{compat:{curls:-15}}},
+    {speaker:'Zara', text:'...okay?'},
+    {speaker:'Omer', text:'I know. My mum says I am very modern.', stat:{compat:{curls:-20}}},
+    {speaker:'Zara', text:'Omer, that is the floor. You are describing the floor.', stat:{independence:10}},
+    {speaker:'Omer', text:'(hurt) Modern men are rarely appreciated. I have read feminist writing. Some essays. Many captions.', stat:{compat:{curls:-20},energy:-10}},
+    {speaker:'Zara', text:'(internal) I put hearts around his name. In ink. History is violent.'},
+    {speaker:'Omer', text:'My ex said I was too emotionally present. I was literally always there.', stat:{compat:{curls:5}}},
+    {speaker:'Zara', text:'How do you respond?', choices:[
+      {text:'"Being decent is a floor, not a trophy. Try harder."', stat:{independence:20,gossip:10}, toast:'He nods slowly. Then asks if that means you like him anyway.'},
+      {text:'"What is actually going on with you?"', stat:{compat:{curls:20}}, toast:'He talks for 45 minutes. He is just lonely. Genuinely.'},
+      {text:'"I used to have the biggest crush on you when I was 13."', stat:{compat:{curls:15},independence:-5}, toast:'He looks stunned. Then asks if you still do. You do not.'},
+    ]},
+    {speaker:'', text:'*He is not bad. He is performing goodness instead of practicing it. There is a difference. He does not know it yet. You do. 13-year-old you would be devastated.*'},
+  ], 'cafe', [{id:'zara'},{id:'curls',flip:true}],
+  ()=>{ toast('13-year-old you deserved better taste.\nIt\'s okay. You were 13.'); showScreen('weekMap'); }, true);
+}
+
+function playArhamMidnight() {
+  if (done('arham3')) return;
+  playScene([
+    {speaker:'Arham (11:47 PM)', text:'are you awake', stat:{compat:{arham:10}}},
+    {speaker:'Zara', text:'unfortunately'},
+    {speaker:'Arham', text:'same. my khala keeps forwarding biodatas of girls she says will "balance my personality."', stat:{compat:{arham:10}}},
+    {speaker:'Zara', text:'what is wrong with your personality'},
+    {speaker:'Arham', text:'apparently i am too quiet and i do not perform enough enthusiasm at family events. also i don\'t have a five-year plan that fits on a biodata.', stat:{compat:{arham:10}}},
+    {speaker:'Zara', text:'shocking. devastating.'},
+    {speaker:'Arham', text:'how are YOU doing though. actually.', stat:{compat:{arham:15}}},
+    {speaker:'Zara', text:'I don\'t know. I feel like I\'ve been performing for weeks. The right version. The acceptable version.', stat:{independence:10}},
+    {speaker:'Arham', text:'performing what'},
+    {speaker:'Zara', text:'...the version that does not say uncomfortable things. That smiles at the right moments. That does not bring her Nescafé to rishta meetings.'},
+    {speaker:'Arham', text:'(long pause)', effect:'arham'},
+    {speaker:'Arham', text:'What do YOU actually want, Zara.', stat:{compat:{arham:35}}},
+    {speaker:'Zara', text:'...'},
+    {speaker:'', text:'*Nobody has asked her that. Not once. In six weeks of meetings, biodatas, reputation management, and family dinners. Not once.*', stat:{compat:{arham:20},independence:15}},
+    {speaker:'Zara', text:'What do you answer?', choices:[
+      {text:'"I want to stop being the question and start being the one asking it."', stat:{independence:20,compat:{arham:25}}, toast:'"That\'s a good answer," he says.'},
+      {text:'"I have absolutely no idea. And that terrifies me."', stat:{compat:{arham:30}}, toast:'"That\'s an even better answer," he says.'},
+      {text:'"I want Nescafé made correctly and one person who doesn\'t need me to explain myself."', stat:{compat:{arham:40}}, toast:'Very long pause. Then: "I know."'},
+    ]},
+  ], 'night', [{id:'zara',scale:.82}],
+  ()=>showScreen('weekMap'), true);
+}
+
+// =============================================================
+// PICK ENDING
+// =============================================================
+function showPickEnding() {
+  const picks = [];
+  if (routeStarted('arham')) {
+    picks.push({icon:'🌿', name:'Soft Launch', sub:'You and Arham. Slowly. No announcement. Just Nescafé and sarcasm.', key:'arham'});
+  }
+  if (routeStarted('maddy')) {
+    picks.push({icon:'💻', name:'Paper Plate', sub:'Maddy learns love is not management. You choose someone who sees you whole.', key:'maddy'});
+  }
+  if (routeStarted('topper')) {
+    picks.push({icon:'📚', name:'0.2% Margin', sub:'Academic rivals. Nescafé at midnight in the hospital library. Something else.', key:'topper'});
+  }
+  if (routeStarted('crypto')) {
+    picks.push({icon:'💰', name:'Market Correction', sub:'Farhan learns people are not assets. Slowly. With receipts.', key:'crypto'});
+  }
+  if (routeStarted('gym')) {
+    picks.push({icon:'💪', name:'Cooldown', sub:'Rehman stops being a brand long enough to become a person.', key:'gym'});
+  }
+  if (routeStarted('mama')) {
+    picks.push({icon:'🩺', name:'Own Voice', sub:'Dr. Khalid finally speaks before his mother can.', key:'mama'});
+  }
+  if (routeStarted('canada')) {
+    picks.push({icon:'🇨🇦', name:'Return Ticket', sub:'Imran chooses nuance over immigration brochures.', key:'canada'});
+  }
+  if (routeStarted('curls')) {
+    picks.push({icon:'💔', name:'Standards Loaded', sub:'Omer becomes honest. Zara becomes uninterested in nostalgia.', key:'curls'});
+  }
+  picks.push({icon:'⚡', name:'Scandal', sub:'You reject the system. Out loud. It costs something. It is yours.', key:'scandal'});
+  picks.push({icon:'📋', name:'Approved', sub:'The safest match. Stable. You wonder sometimes about the coffee ratio.', key:'approved'});
+  picks.push({icon:'👑', name:'Rishta Royalty', sub:'You become the only person in the city allowed to reject biodatas in one sentence.', key:'royalty'});
+
+  showScreen('pickScreen');
+  document.getElementById('hud').style.display = 'none';
+  const grid = document.getElementById('pickGrid');
+  grid.innerHTML = '';
+  picks.forEach(p => {
+    const btn = document.createElement('button');
+    btn.className = 'pbtnend fi';
+    btn.innerHTML = `<span style="font-size:1.5rem;margin-right:.5rem;">${p.icon}</span><span class="pendname">${p.name}</span><div class="pendsub">${p.sub}</div>`;
+    btn.onclick = () => triggerEnding(p.key);
+    grid.appendChild(btn);
+  });
+}
+
+function routeStarted(key) {
+  return G.done.some(k => k === key || k.startsWith(`${key}-`));
+}
+
+function autoEnding() {
+  const c = G.compat;
+  let best = 'scandal', bestV = 0;
+  const map = {arham:'arham', maddy:'maddy', topper:'topper', crypto:'crypto', gym:'gym', mama:'mama', canada:'canada', curls:'curls'};
+  Object.keys(map).forEach(k => {
+    if ((c[k]||0) > bestV) { bestV = c[k]; best = map[k]; }
+  });
+  if (best !== 'scandal' && !routeStarted(best)) best = 'royalty';
+  triggerEnding(best);
+}
+
+const ENDINGS = {
+  arham: {
+    icon:'🌿', title:'Soft Launch',
+    desc:'You and Arham announce nothing. You just keep showing up in the same places, drinking correctly made Nescafé, and making eye contact when someone says something insane. The aunties find out from a blurry WhatsApp photo where you are not even standing that close. Naturally, this becomes evidence.',
+    note:'Secret compatibility metric: he noticed the Nescafé ratio before you told him.'
+  },
+  maddy: {
+    icon:'💻', title:'Paper Plate',
+    desc:'You tell Maddy: "You answer for me, and I hate it." He does not make a joke. Good start. Three days later he says, "I think I confuse helping with controlling the room." Also a good start. Not a miracle. Not a montage. Just two people noticing the problem before it eats the whole table.',
+    note:'He learns that love is not project management. Embarrassing that this needed saying, but growth is growth.'
+  },
+  topper: {
+    icon:'📚', title:'0.2% Margin',
+    desc:'It begins as comparing notes with hostile formatting. Then hospital-library Nescafé at 11 PM. Then he finds one mistake in your case study and you find three in his, which is apparently flirting for people who need help. Your ammi hears "doctor" and decides not to ask too many questions.',
+    note:'Academic rivalry: the original love language of overachievers.'
+  },
+  crypto: {
+    icon:'💰', title:'Market Correction',
+    desc:'Farhan does not become effortless. He still says "framework" too often and once almost calls a disagreement a volatility event. But he stops treating marriage like a pitch deck. You make him delete Wife Metrics. He does. Permanently. Growth, but audited.',
+    note:'Compatibility: cautious. Spreadsheet privileges: revoked.'
+  },
+  gym: {
+    icon:'💪', title:'Cooldown',
+    desc:'Rehman still goes to the gym. He still owns more bottles than one person needs. But he listens now without converting your answer into content. His sister approves of you, which frankly matters more. You do not fix him. He learns to stop performing long enough to be knowable.',
+    note:'Brand energy down. Human signal up.'
+  },
+  mama: {
+    icon:'🩺', title:'Own Voice',
+    desc:'Dr. Khalid asks his mother to wait outside and the ceiling does not collapse. He is quiet, yes, but not empty. You choose slowly, with eyes open, because a man finding his voice is not the same as a man already fluent in courage.',
+    note:'Boundary progress: visible. Monitoring still advised.'
+  },
+  canada: {
+    icon:'🇨🇦', title:'Return Ticket',
+    desc:'Imran stops selling Canada like a brochure and starts admitting he is lonely. You do not become his solution. That matters. Maybe there is a future with visas and weather and inconvenient honesty. Maybe not. For once, he can sit with maybe.',
+    note:'Immigration talk reduced by 63%. Significant clinical improvement.'
+  },
+  curls: {
+    icon:'💔', title:'Standards Loaded',
+    desc:'Omer becomes less impressive and more real. Unfortunately for thirteen-year-old you, real does not mean chosen. You thank him for becoming honest and privately forgive your diary. Some crushes are not unfinished love stories. They are old software updates.',
+    note:'Nostalgia patched. Standards successfully installed.'
+  },
+  scandal: {
+    icon:'⚡', title:'Scandal',
+    desc:'You reject the whole system at dinner, calmly enough to be terrifying. Phuppo stops speaking to your ammi for two weeks, which improves everyone\'s blood pressure. Later your ammi says, "I just didn\'t want you to be alone." You say, "I\'m not. I am choosing." Neither of you wins. Both of you understand more.',
+    note:'Independence: high. Family: buffering. Gossip: fully employed.'
+  },
+  approved: {
+    icon:'📋', title:'Approved',
+    desc:'You choose the safest match. Good family. Stable. Perfectly acceptable on paper. For a while you tell yourself it is contentment. But sometimes at coffee time you automatically make the Nescafé a very specific ratio. And you wonder if someone, somewhere, also makes a face when it is wrong.',
+    note:'Family approval: very high. Something else: quietly absent.'
+  },
+  royalty: {
+    icon:'👑', title:'Rishta Royalty',
+    desc:'You do not get married. You become a biodata screener with terrifying standards and clean formatting. Height, income, car model: deleted columns. Emotional literacy, mother-boundary ratio, ability to answer one direct question: mandatory. Aunties pretend to disapprove and then quietly ask for the template.',
+    note:'Gossip: loud. Standards: louder.'
+  }
+};
+
+function triggerEnding(key) {
+  const e = ENDINGS[key] || ENDINGS.scandal;
+  document.getElementById('endIcon').textContent = e.icon;
+  document.getElementById('endTitle').textContent = e.title;
+  document.getElementById('endDesc').textContent = e.desc;
+  const s = G.stats;
+  document.getElementById('endStats').innerHTML = `
+    <div style="font-family:'Caveat',cursive;color:#C9A84C;font-size:.95rem;margin-bottom:.8rem;">${e.note}</div>
+    <div style="display:flex;gap:1.1rem;justify-content:center;flex-wrap:wrap;">
+      ${[['Family',s.family,'#4A7C5F'],['Gossip',s.gossip,'#C9A84C'],['Energy',s.energy,'#C17878'],['Indep.',s.independence,'#7B9ED9']]
+        .map(([l,v,c])=>`<div style="text-align:center"><div style="font-size:.65rem;color:#7BAF94;">${l}</div><div style="font-size:1.05rem;font-weight:700;color:${c}">${v}</div></div>`).join('')}
+    </div>`;
+  document.getElementById('hud').style.display = 'none';
+  showScreen('endScreen');
+}
+
+function resetGame() {
+  G.week = 1;
+  G._weekScenePlayed = 0;
+  G.stats = { family:65, gossip:20, energy:80, independence:70 };
+  G.compat = { arham:0, maddy:0, topper:0, curls:0, crypto:0, gym:0, mama:0, canada:0 };
+  G.gossipLog = []; G.done = []; G.arhamMoments = 0;
+  G.wpUnread = { ammi:true, family:true, arham:true, discord:true, hamza:true, aunty:true };
+  G.wpMsgs = {
+    ammi: [
+      {f:'in',s:'Ammi 💕',t:'Beta the rishta is TODAY. Please do not wear scrubs. 🙏',tm:'8:30 AM'},
+      {f:'in',s:'Ammi 💕',t:'Also your nani says smile more. I told her you are in med school. She said still.',tm:'8:48 AM'},
+      {f:'in',s:'Ammi 💕',t:'I left Nescafé on the table. Drink before you come. You look tired in photos when you do not have coffee.',tm:'9:10 AM'},
+    ],
+    family: [
+      {f:'in',s:'Baji 😒',t:'Zara your biodata photo looks stressed. Retake it.',tm:'11:00 AM'},
+      {f:'in',s:'Ammi 💕',t:'ZARA AHMED respond to your baji 😤',tm:'11:04 AM'},
+      {f:'in',s:'Chachu',t:'Found a very nice boy. His family owns three petrol pumps. Stable. Shall I forward? 😊',tm:'2:30 PM'},
+      {f:'in',s:'Phuppo',t:'I saw your Instagram study memes. Beta what will HIS family think about your priorities? 🙏',tm:'4:15 PM'},
+    ],
+    arham: [
+      {f:'in',s:'Arham',t:'crypto boy just said marriage has "asset allocation." i am retiring from hearing.',tm:'3:22 PM'},
+      {f:'in',s:'Arham',t:'still alive? answer only if the aunties have not collected your phone as evidence.',tm:'3:24 PM'},
+    ],
+    discord: [
+      {f:'in',s:'Maddy 💻',t:'found you in that random socialising server. everyone there speaks like they were raised by comment sections. you were the least alarming.',tm:'11:40 PM'},
+      {f:'in',s:'Maddy 💻',t:'for the record, i would never ask about roti output. i am from guangdong and own one rice cooker. that is the full kitchen department.',tm:'11:42 PM'},
+      {f:'in',s:'Maddy 💻',t:'also correct take on 3-in-1. people who call it unserious usually own one tiny spoon and a personality problem.',tm:'11:55 PM'},
+    ],
+    hamza: [
+      {f:'in',s:'Hamza 📚',t:'Sharing the week 2 clinical notes. Not for you specifically. For the group. You happen to be in it.',tm:'10:15 PM'},
+      {f:'in',s:'Hamza 📚',t:'Your annotation on the renal case was more comprehensive than mine. I am noting this factually.',tm:'10:22 PM'},
+    ],
+    aunty: [
+      {f:'in',s:'Aunty Shabnam 🕵️',t:'Beta I heard you refused the doctor\'s son? He drives a BMW. A BMW beta. 😮',tm:'6:00 PM'},
+      {f:'in',s:'Aunty Rizwana 🕵️',t:'FORWARD her bio to my Waseem\'s mother. He just got Canadian PR 🇨🇦',tm:'6:03 PM'},
+      {f:'in',s:'Aunty Shabnam 🕵️',t:'Zara beta your ammi tells me you want to finish MBBS first. Beta finish after marriage also possible 🤗',tm:'6:09 PM'},
+    ]
+  };
+  updateHUD();
+  showScreen('titleScreen');
+}
+
+// =============================================================
+// WHATSAPP
+// =============================================================
+const CHAT_META = {
+  ammi:    { nm:'Ammi 💕',    st:'Online',              av: ()=>`<svg width="42" height="42" viewBox="0 0 42 42"><circle cx="21" cy="21" r="21" fill="#8B3A5A"/><ellipse cx="21" cy="29" rx="14" ry="10" fill="#6B2845"/><ellipse cx="21" cy="17" rx="9" ry="11" fill="#C07850"/><path d="M12 16 Q12 6 21 5 Q30 6 30 16" fill="#1A0505"/></svg>` },
+  family:  { nm:'Family 🙈',  st:'47 members',          av: ()=>`<svg width="42" height="42" viewBox="0 0 42 42"><circle cx="21" cy="21" r="21" fill="#128C7E"/><text x="21" y="28" text-anchor="middle" font-size="17" fill="#fff">👨‍👩‍👧</text></svg>` },
+  arham:   { nm:'Arham',      st:'last seen recently',  av: ()=>`<svg width="42" height="42" viewBox="0 0 42 42"><circle cx="21" cy="21" r="21" fill="#2C3E50"/><ellipse cx="21" cy="29" rx="14" ry="10" fill="#1A252F"/><ellipse cx="21" cy="17" rx="9" ry="11" fill="#C4956A"/><path d="M12 16 Q12 6 21 5 Q30 6 30 16" fill="#1A0A05"/></svg>` },
+  discord: { nm:'Maddy 💻',   st:'Active on Discord',   av: ()=>`<svg width="42" height="42" viewBox="0 0 42 42"><circle cx="21" cy="21" r="21" fill="#5865F2"/><ellipse cx="21" cy="29" rx="14" ry="10" fill="#4752C4"/><ellipse cx="21" cy="17" rx="9" ry="11" fill="#C8906A"/><path d="M11 16 Q11 4 21 3 Q31 4 31 16" fill="#1A0A02"/><circle cx="14" cy="13" r="3.5" fill="#1A0A02"/><circle cx="28" cy="13" r="3.5" fill="#1A0A02"/><circle cx="18" cy="10" r="3.5" fill="#1A0A02"/><circle cx="24" cy="10" r="3.5" fill="#1A0A02"/><circle cx="21" cy="9" r="3.5" fill="#1A0A02"/></svg>` },
+  hamza:   { nm:'Hamza 📚',   st:'Studying (probably)', av: ()=>`<svg width="42" height="42" viewBox="0 0 42 42"><circle cx="21" cy="21" r="21" fill="#2A1A3A"/><ellipse cx="21" cy="29" rx="14" ry="10" fill="#3A2A4A"/><ellipse cx="21" cy="17" rx="9" ry="11" fill="#D4956A"/><path d="M12 16 Q12 6 21 5 Q30 6 30 16" fill="#1A0A05"/><rect x="14" y="13" width="5" height="4" rx="1.5" fill="none" stroke="#C9A84C" stroke-width="1"/><rect x="21" y="13" width="5" height="4" rx="1.5" fill="none" stroke="#C9A84C" stroke-width="1"/></svg>` },
+  aunty:   { nm:'Auntie Network 🕵️', st:'Always online', av: ()=>`<svg width="42" height="42" viewBox="0 0 42 42"><circle cx="21" cy="21" r="21" fill="#6B3A6B"/><ellipse cx="21" cy="29" rx="14" ry="10" fill="#8B4A8B"/><ellipse cx="21" cy="17" rx="9" ry="11" fill="#C07850"/><path d="M12 16 Q12 6 21 5 Q30 6 30 16" fill="#1A0505"/></svg>` },
+};
+
+const AUTO = {
+  arham:   ['alive? suspicious but good','i saw that. terrible room. strong performance from the samosas','want a distraction or are we pretending dignity is still available','that sounded exhausting. actual answer, not polite answer','one day this may be funny. today is not that day.'],
+  ammi:    ['Beta I only want your happiness. Also Sana got engaged. Separate information.','Are you eating? Your face in photos is giving unpaid internship.','Call nani. She has questions and no patience.','I am not pressuring you. I am applying gentle family weather.'],
+  discord: ['how was your day. real answer, not customer-service answer','server update: one man explained empathy using gym terminology. bleak.','someone joined VC, said "high-value mindset," and immediately got muted by his own Wi-Fi','sending duty free nescafé. this is not flirting. this is logistics.'],
+  hamza:   ['your case notes were good. do not make it weird.','mine had more references. yours had better judgement. annoying.','library at 11? strictly academic. obviously.','pathology MCQ patterns are ugly this year. i made notes.','your reasoning was correct. i am reporting a fact, not being nice.'],
+  family:  ['New development. Call your ammi before the committee forms.','Beta respond. Silence is being interpreted creatively.'],
+  aunty:   ['New biodata arrived. Engineer. Mother says he is "simple," which is rarely evidence.','Someone saw you near the canteen with a boy. The investigation has begun.','Your ammi told me everything. I have nephews and no shame.'],
+};
+
+function openWA() {
+  G.prevScreen = 'weekMap';
+  showScreen('wpScreen');
+  document.getElementById('hud').style.display = 'none';
+  document.getElementById('wpList').style.display = 'block';
+  document.getElementById('wpChat').style.display = 'none';
+  renderChatList();
+}
+function closeWA() { document.getElementById('hud').style.display = 'flex'; showScreen('weekMap'); }
+
+function renderChatList() {
+  const el = document.getElementById('chatListEl');
+  el.innerHTML = '';
+  Object.keys(CHAT_META).forEach(key => {
+    const meta = CHAT_META[key];
+    const msgs = G.wpMsgs[key] || [];
+    const last = msgs[msgs.length - 1];
+    const unread = G.wpUnread[key] ? 1 : 0;
+    const div = document.createElement('div');
+    div.className = 'chatitem';
+    div.innerHTML = `<div class="chav">${meta.av()}</div>
+      <div class="chinfo"><div class="chnm">${meta.nm}</div>
+      <div class="chpv">${last ? last.t : 'No messages'}</div></div>
+      <div class="chmt"><div class="chtm">${last ? last.tm : ''}</div>
+      ${unread ? `<div class="chbg">${unread}</div>` : ''}</div>`;
+    div.onclick = () => openChat(key);
+    el.appendChild(div);
+  });
+}
+
+function openChat(key) {
+  G.curChat = key;
+  G.wpUnread[key] = false;
+  updateHUD();
+  const meta = CHAT_META[key];
+  document.getElementById('chatNm').textContent = meta.nm;
+  document.getElementById('chatSt').textContent = meta.st;
+  document.getElementById('chatAv').innerHTML = meta.av();
+  renderMsgs(key);
+  document.getElementById('wpList').style.display = 'none';
+  document.getElementById('wpChat').style.display = 'flex';
+}
+
+function closeChat() {
+  document.getElementById('wpList').style.display = 'block';
+  document.getElementById('wpChat').style.display = 'none';
+  renderChatList();
+}
+
+function renderMsgs(key) {
+  const el = document.getElementById('wpMsgEl');
+  el.innerHTML = '';
+  (G.wpMsgs[key] || []).forEach(m => {
+    const div = document.createElement('div');
+    div.className = 'wpm ' + m.f;
+    div.innerHTML = `${m.f==='in'?`<div class="wps">${m.s}</div>`:''}${m.t}<div class="wpt">${m.tm}</div>`;
+    el.appendChild(div);
+  });
+  el.scrollTop = el.scrollHeight;
+}
+
+function sendMsg() {
+  const inp = document.getElementById('wpInp');
+  const txt = inp.value.trim();
+  if (!txt || !G.curChat) return;
+  const now = new Date().toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'});
+  G.wpMsgs[G.curChat] = G.wpMsgs[G.curChat] || [];
+  G.wpMsgs[G.curChat].push({f:'out', s:'You', t:txt, tm:now});
+  inp.value = '';
+  renderMsgs(G.curChat);
+  const pool = AUTO[G.curChat] || AUTO.aunty;
+  const meta = CHAT_META[G.curChat];
+  setTimeout(() => {
+    const reply = pool[Math.floor(Math.random() * pool.length)];
+    G.wpMsgs[G.curChat].push({f:'in', s:meta.nm, t:reply, tm:new Date().toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'})});
+    if (G.curChat === 'arham') G.compat.arham = clamp(G.compat.arham + 5);
+    if (G.curChat === 'discord') G.compat.maddy = clamp(G.compat.maddy + 4);
+    if (G.curChat === 'hamza') G.compat.topper = clamp(G.compat.topper + 4);
+    renderMsgs(G.curChat);
+  }, 1050);
+}
+
+// =============================================================
+// REP SCREEN
+// =============================================================
+function renderRepScreen() {
+  const s = G.stats;
+  const defs = [
+    {k:'family',l:'Family Approval',c:'#4A7C5F'},
+    {k:'gossip',l:'Auntie Gossip',c:'#C9A84C'},
+    {k:'energy',l:'Emotional Energy',c:'#C17878'},
+    {k:'independence',l:'Independence',c:'#7B9ED9'},
+  ];
+  document.getElementById('repStats').innerHTML = defs.map(d=>`
+    <div class="rst">
+      <div class="rsh"><span class="rsl">${d.l}</span><span class="rsv">${s[d.k]}%</span></div>
+      <div class="rsb"><div class="rsf" style="width:${s[d.k]}%;background:${d.c}"></div></div>
+    </div>`).join('');
+
+  const gi = [];
+  if (s.gossip > 50) gi.push('"Zara has refused multiple candidates" — Aunty Rizwana, to 12 contacts');
+  if (s.family > 70) gi.push('"Such a sincere girl. Maybe a bit... outspoken." — Her ammi, diplomatically');
+  if (s.independence > 60) gi.push('"She asked HIM what HE wants. Can you imagine?" — Aunty Shabnam');
+  if (G.done.includes('escape')) gi.push('"She said she was studying on a Saturday. A SATURDAY." — Family group, still ongoing');
+  if (G.arhamMoments >= 2) gi.push('"That quiet boy keeps appearing wherever she is..." — Unconfirmed sources');
+  if (G.done.includes('topper')) gi.push('"Hamza and Zara study together now apparently." — Aunty Rizwana, excited');
+  if (G.done.includes('maddy')) gi.push('"Someone saw her with a boy with curly hair near the canteen." — Spreading fast');
+  if (gi.length === 0) gi.push('Nothing yet. You have survived without major incident. Barely.');
+
+  document.getElementById('gossipEl').innerHTML =
+    '<div style="color:#F0D080;font-size:.77rem;font-weight:600;margin:.8rem 0 .4rem;">📡 Auntie Network Updates</div>' +
+    gi.map(i => `<div class="gi">${i}</div>`).join('');
+
+  const c = G.compat;
+  const cd = [
+    {k:'arham',l:'Arham',c:'#4A7C5F'},
+    {k:'maddy',l:'Maddy',c:'#5865F2'},
+    {k:'topper',l:'Hamza',c:'#7A5AAA'},
+    {k:'curls',l:'Omer (Curls)',c:'#4A5A6A'},
+    {k:'crypto',l:'Farhan',c:'#1A3A5C'},
+    {k:'gym',l:'Rehman',c:'#2A3A2A'},
+    {k:'mama',l:'Dr. Khalid',c:'#9A9A9A'},
+    {k:'canada',l:'Imran',c:'#CC2A2A'},
+  ];
+  document.getElementById('compatEl').innerHTML = cd.map(d=>`
+    <div class="crow">
+      <span class="clabel">${d.l}</span>
+      <div class="cbb"><div class="cbf" style="width:${Math.max(0,c[d.k]||0)}%;background:${d.c}"></div></div>
+      <span style="font-size:.72rem;color:#7BAF94;width:26px;text-align:right">${Math.max(0,c[d.k]||0)}</span>
+    </div>`).join('');
+}
+
+// MODAL
+function openModal(title, body) {
+  document.getElementById('mTitle').textContent = title;
+  document.getElementById('mBody').innerHTML = body;
+  document.getElementById('modal').classList.add('open');
+}
+function closeModal() { document.getElementById('modal').classList.remove('open'); }
+
+// INIT
+spawnStars();
+updateHUD();
+</script>
+</body>
+</html>
